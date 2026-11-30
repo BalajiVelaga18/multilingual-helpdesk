@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("AGENT")
+  queueId      Int?
+  createdAt    DateTime @default(now())
+
+  queue       Queue?       @relation(fields: [queueId], references: [id])
+  tickets     Ticket[]
+  messages    Message[]
+  corrections Correction[]
+  auditLogs   AuditLog[]
+}
+
+model Queue {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  users        User[]
+  tickets      Ticket[]
+  routingRules RoutingRule[]
+}
+
+model Ticket {
+  id            Int    @id @default(autoincrement())
+  ticketNumber  String @unique @default(uuid())
+  customerName  String
+  customerEmail String
+  subject       String
+
+  language   String?
+  script     String?
+  category   String?
+  urgency    String?
+  confidence Float?
+
+  status          String @default("OPEN")
+  source          String @default("WEB")
+  queueId         Int
+  assignedAgentId Int?
+
+  slaDueAt        DateTime?
+  firstResponseAt DateTime?
+  resolvedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  queue         Queue        @relation(fields: [queueId], references: [id])
+  assignedAgent User?        @relation(fields: [assignedAgentId], references: [id])
+  messages      Message[]
+  corrections   Correction[]
+  auditLogs     AuditLog[]
+
+  @@index([queueId, status])
+  @@index([createdAt])
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  ticketId    Int
+  senderId    Int?
+  body        String
+  messageType String
+  createdAt   DateTime @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
+  sender User?  @relation(fields: [senderId], references: [id])
+
+  @@index([ticketId, createdAt])
+}
+
+model RoutingRule {
+  id            Int      @id @default(autoincrement())
+  name          String
+  category      String?
+  urgency       String?
+  language      String?
+  minConfidence Float    @default(0.75)
+  priority      Int      @default(0)
+  isActive      Boolean  @default(true)
+  queueId       Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  queue Queue @relation(fields: [queueId], references: [id])
+}
+
+model Correction {
+  id          Int      @id @default(autoincrement())
+  ticketId    Int
+  correctedBy Int
+  field       String
+  oldValue    String?
+  newValue    String
+  reason      String?
+  createdAt   DateTime @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
+  user   User   @relation(fields: [correctedBy], references: [id])
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int?
+  actorId   Int?
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+
+  ticket Ticket? @relation(fields: [ticketId], references: [id])
+  actor  User?   @relation(fields: [actorId], references: [id])
+}
