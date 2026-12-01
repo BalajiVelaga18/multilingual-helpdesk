@@ -39,6 +39,12 @@ export default function Navbar() {
           >
             Agent workspace
           </NavLink>
+          <NavLink
+            to="/admin/routing-rules"
+            className={linkStyle}
+          >
+            Routing rules
+          </NavLink>
         </nav>
 
       </div>

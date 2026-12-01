@@ -6,6 +6,8 @@ const cors = require("cors");
 const prisma = require("./db");
 const ticketRoutes = require("./routes/ticketRoutes");
 const queueRoutes = require("./routes/queueRoutes");
+const routingRuleRoutes = require("./routes/routingRuleRoutes");
+
 const app = express();
 
 app.use(
@@ -38,6 +40,8 @@ app.get("/api/health", async (req, res) => {
 // Ticket routes
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/queues", queueRoutes);
+app.use("/api/routing-rules", routingRuleRoutes);
+
 // Unknown routes
 app.use((req, res) => {
   res.status(404).json({

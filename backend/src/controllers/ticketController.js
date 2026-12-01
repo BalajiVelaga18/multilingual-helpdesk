@@ -1,6 +1,13 @@
+
 const prisma = require("../db");
-const { routeTicket } = require("../services/routing");
 const { randomUUID } = require("crypto");
+
+const { classifyTicket } = require("../services/classification");
+
+const {
+  routeTicket,
+  applySecurityOverride,
+} = require("../services/routing");
 
 async function createTicket(req, res) {
   try {
@@ -54,8 +61,20 @@ async function createTicket(req, res) {
       });
     }
 
+    // Classify the ticket using Ollama
+    const prediction = await classifyTicket(
+      subject.trim(),
+      message.trim()
+    );
+
+    // Prioritize security incidents
+    const classification = applySecurityOverride(
+      prediction,
+      `${subject}\n${message}`
+    );
+
     // Find the appropriate queue
-    const queue = await routeTicket();
+    const queue = await routeTicket(classification);
 
     // Create ticket and initial customer message
     const ticket = await prisma.ticket.create({
@@ -64,6 +83,14 @@ async function createTicket(req, res) {
         customerName: customerName.trim(),
         customerEmail: customerEmail.trim(),
         subject: subject.trim(),
+
+        // Store classification results
+        language: classification.language,
+        script: classification.script,
+        category: classification.category,
+        urgency: classification.urgency,
+        confidence: classification.confidence,
+
         queueId: queue.id,
         status: "OPEN",
         source: "WEB",
@@ -75,16 +102,20 @@ async function createTicket(req, res) {
           },
         },
 
+        // Record classification and routing details
         auditLogs: {
           create: {
             action: "TICKET_CREATED",
             details: JSON.stringify({
               queue: queue.name,
               source: "WEB",
+              prediction,
+              classification,
             }),
           },
         },
       },
+
       include: {
         queue: true,
       },
@@ -99,6 +130,7 @@ async function createTicket(req, res) {
         createdAt: ticket.createdAt,
       },
     });
+
   } catch (error) {
     console.error("Ticket creation failed:", error);
 
@@ -154,6 +186,7 @@ async function getTickets(req, res) {
       success: true,
       tickets,
     });
+
   } catch (error) {
     console.error("Failed to fetch tickets:", error);
 
@@ -163,7 +196,6 @@ async function getTickets(req, res) {
     });
   }
 }
-
 
 module.exports = {
   createTicket,

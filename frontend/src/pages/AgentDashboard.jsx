@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import api from "../services/api";
+import CorrectionForm from "../components/CorrectionForm";
 
 export default function AgentDashboard() {
   const [queues, setQueues] = useState([]);
@@ -17,6 +18,9 @@ export default function AgentDashboard() {
   const [selectedQueue, setSelectedQueue] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // Track the ticket being corrected
+  const [editingTicket, setEditingTicket] = useState(null);
 
   async function fetchData() {
     setLoading(true);
@@ -260,6 +264,7 @@ export default function AgentDashboard() {
                       "No message available."}
                   </p>
 
+                  {/* Classification labels */}
                   <div className="mt-4 flex flex-wrap gap-2">
                     {[
                       ticket.queue.name,
@@ -285,6 +290,35 @@ export default function AgentDashboard() {
                       ).toLocaleString()}
                     </span>
                   </div>
+
+                  {/* Correction and rerouting button */}
+                  {editingTicket !== ticket.id && (
+                    <div className="mt-4">
+                      <button
+                        onClick={() =>
+                          setEditingTicket(ticket.id)
+                        }
+                        className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50"
+                      >
+                        Correct / Reroute
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Correction form */}
+                  {editingTicket === ticket.id && (
+                    <CorrectionForm
+                      ticket={ticket}
+                      queues={queues}
+                      onCancel={() =>
+                        setEditingTicket(null)
+                      }
+                      onSaved={() => {
+                        setEditingTicket(null);
+                        fetchData();
+                      }}
+                    />
+                  )}
 
                 </article>
               ))}

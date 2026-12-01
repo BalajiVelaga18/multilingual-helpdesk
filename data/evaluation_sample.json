@@ -1,0 +1,1232 @@
+{
+  "totalSamples": 50,
+  "zeroConfidence": 0,
+  "summary": [
+    {
+      "metric": "language",
+      "baseline": "98.00%",
+      "improved": "100.00%",
+      "change": "2.00 pp"
+    },
+    {
+      "metric": "script",
+      "baseline": "100.00%",
+      "improved": "100.00%",
+      "change": "0.00 pp"
+    },
+    {
+      "metric": "category",
+      "baseline": "80.00%",
+      "improved": "92.00%",
+      "change": "12.00 pp"
+    },
+    {
+      "metric": "urgency",
+      "baseline": "66.00%",
+      "improved": "86.00%",
+      "change": "20.00 pp"
+    }
+  ],
+  "results": [
+    {
+      "id": "SYN-0016",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0076",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0037",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-0102",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0078",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "SYN-0103",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0034",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0104",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0045",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0050",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0176",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0171",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0167",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0237",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0153",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0138",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "high",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "SYN-0154",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0124",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "high",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "SYN-0175",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0145",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0351",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0326",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "medium",
+        "confidence": 0.8
+      }
+    },
+    {
+      "id": "SYN-0342",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "security_incident",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "security_incident",
+        "urgency": "high",
+        "confidence": 1
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "security_incident",
+        "urgency": "medium",
+        "confidence": 0.8
+      }
+    },
+    {
+      "id": "SYN-0312",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "security_incident",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 1
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0278",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "security_incident",
+        "urgency": "critical"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 1
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0248",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "security_incident",
+        "urgency": "critical"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 1
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-0279",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "critical"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 1
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-0344",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "medium",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "medium",
+        "confidence": 0.8
+      }
+    },
+    {
+      "id": "SYN-0330",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0275",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "critical"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "security_incident",
+        "urgency": "critical",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "SYN-0456",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0406",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0362",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0372",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0428",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account",
+        "urgency": "high"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account",
+        "urgency": "high",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "high",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "SYN-0383",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0409",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0399",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0405",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0465",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0576",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0496",
+      "languageForm": "English",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-0512",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0482",
+      "languageForm": "Hindi",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-0583",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0593",
+      "languageForm": "Bangla",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0484",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "low",
+        "confidence": 0.95
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0524",
+      "languageForm": "Hinglish",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0550",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "medium"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-0485",
+      "languageForm": "Banglish",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low"
+      },
+      "oldPrediction": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.8
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    }
+  ]
+}
