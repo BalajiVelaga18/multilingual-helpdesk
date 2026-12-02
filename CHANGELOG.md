@@ -1,4 +1,53 @@
+
 # Changelog
+
+## Day 3 – 2 December 2026
+
+### Added
+- Agent workspace with ticket details and conversation history.
+- Agent replies and internal notes.
+- Ticket status management with reopening support.
+- First-response SLA deadlines based on ticket urgency.
+- Live SLA countdown and breach indicators.
+- Multilingual AI-generated reply drafts using Ollama.
+- Manual editing of AI replies before sending.
+- First-response and resolution time tracking.
+- Reports and analytics dashboard.
+- Ticket activity history with agent names and timestamps.
+- Rerouting history with correction reasons and changed values.
+
+### Improved
+- Agent dashboard with individual ticket navigation.
+- Hinglish reply generation through prompt improvements.
+- Audit logging for replies, notes and status changes.
+- Automatic dashboard refresh after ticket updates.
+
+### Tested
+- Ticket details and conversation history.
+- AI reply generation and manual editing.
+- Agent replies and internal notes.
+- Ticket status updates.
+- SLA countdown, compliance and breach detection.
+- Activity history and audit logs.
+- Reports and analytics.
+- End-to-end ticket submission and resolution workflow.
+
+### Known Limitations
+- Authentication and role-based access are pending.
+- AI-generated replies require agent review.
+- Multilingual reply quality requires further validation.
+- Routing accuracy is estimated from recorded agent reroutes.
+- Replies are stored locally rather than delivered by email.
+- SLA deadlines remain fixed after urgency corrections.
+
+### Next
+- User authentication and role-based access.
+- One-command installation and database seeding.
+- Input validation and rate limiting.
+- Automated language detection, routing and SLA tests.
+- Further improvement of Hinglish language detection.
+
+---
 
 ## Day 2 – 1 December 2026
 
@@ -20,6 +69,7 @@
 - Updated agent dashboard with classification labels and correction forms.
 - Added input validation and classification fallback handling.
 - Updated navigation with access to routing rules.
+- Improved classification prompts using evaluation results.
 
 ### Tested
 - Multilingual classification across all five language forms.
@@ -28,12 +78,22 @@
 - Critical security routing regardless of confidence.
 - Dynamic routing rule modifications.
 - Agent corrections and manual rerouting.
+- Full classification evaluation on 600 synthetic tickets.
+
+### Evaluation Results
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Language accuracy | 99.50% | 96.17% |
+| Script accuracy | 100% | 100% |
+| Category accuracy | 81% | 92% |
+| Urgency accuracy | 51.67% | 73.33% |
 
 ### Known Limitations
-- Classification accuracy evaluation is in progress.
+- Hinglish language detection accuracy is 80.83% and needs improvement.
 - Agent corrections currently use a temporary development agent.
 - AI confidence scores are not calibrated probabilities.
-- Synthetic dataset requires further linguistic validation.
+- Evaluation uses a synthetic development dataset that requires further linguistic validation.
 
 ### Next
 - Ticket conversation threads.

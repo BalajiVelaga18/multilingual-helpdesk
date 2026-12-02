@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import SubmitTicket from "./pages/SubmitTicket";
 import AgentDashboard from "./pages/AgentDashboard";
 import RoutingRules from "./pages/RoutingRules";
+import Reports from "./pages/Reports";
 
 export default function App() {
   return (
@@ -26,6 +27,12 @@ export default function App() {
           path="/admin/routing-rules"
           element={<RoutingRules />}
         />
+
+        <Route
+           path="/reports" 
+           element={<Reports />}
+        />
+        
       </Routes>
     </BrowserRouter>
   );

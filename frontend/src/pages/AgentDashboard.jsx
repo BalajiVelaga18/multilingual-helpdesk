@@ -11,6 +11,8 @@ import {
 
 import api from "../services/api";
 import CorrectionForm from "../components/CorrectionForm";
+import TicketWorkspace from "../components/TicketWorkspace";
+import SlaTimer from "../components/SlaTimer";
 
 export default function AgentDashboard() {
   const [queues, setQueues] = useState([]);
@@ -19,8 +21,8 @@ export default function AgentDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Track the ticket being corrected
   const [editingTicket, setEditingTicket] = useState(null);
+  const [activeTicketId, setActiveTicketId] = useState(null);
 
   async function fetchData() {
     setLoading(true);
@@ -88,6 +90,20 @@ export default function AgentDashboard() {
       icon: CheckCircle,
     },
   ];
+
+  // Open the individual ticket workspace
+  if (activeTicketId !== null) {
+    return (
+      <TicketWorkspace
+        key={activeTicketId}
+        ticketId={activeTicketId}
+        onClose={() => {
+          setActiveTicketId(null);
+          fetchData();
+        }}
+      />
+    );
+  }
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-8">
@@ -245,6 +261,7 @@ export default function AgentDashboard() {
                   className="rounded-xl border border-slate-200 p-5"
                 >
 
+                  {/* Ticket subject and status */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-semibold">
                       {ticket.subject}
@@ -255,7 +272,7 @@ export default function AgentDashboard() {
                     </span>
                   </div>
 
-                  <p className="mt-2 text-xs text-slate-400 break-all">
+                  <p className="mt-2 break-all text-xs text-slate-400">
                     {ticket.ticketNumber}
                   </p>
 
@@ -281,6 +298,7 @@ export default function AgentDashboard() {
                     ))}
                   </div>
 
+                  {/* Customer information */}
                   <div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
                     <span>{ticket.customerName}</span>
 
@@ -291,19 +309,42 @@ export default function AgentDashboard() {
                     </span>
                   </div>
 
-                  {/* Correction and rerouting button */}
-                  {editingTicket !== ticket.id && (
-                    <div className="mt-4">
-                      <button
-                        onClick={() =>
-                          setEditingTicket(ticket.id)
-                        }
-                        className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50"
-                      >
-                        Correct / Reroute
-                      </button>
+                  {/* SLA countdown and ticket actions */}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+
+                    <div className="text-xs">
+                      <p className="mb-1 text-slate-500">
+                        First response SLA
+                      </p>
+
+                      <SlaTimer ticket={ticket} />
                     </div>
-                  )}
+
+                    <div className="flex flex-wrap gap-2">
+
+                      {editingTicket !== ticket.id && (
+                        <button
+                          onClick={() =>
+                            setEditingTicket(ticket.id)
+                          }
+                          className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50"
+                        >
+                          Correct / Reroute
+                        </button>
+                      )}
+
+                      <button
+                        onClick={() => {
+                          setEditingTicket(null);
+                          setActiveTicketId(ticket.id);
+                        }}
+                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                      >
+                        Open ticket
+                      </button>
+
+                    </div>
+                  </div>
 
                   {/* Correction form */}
                   {editingTicket === ticket.id && (

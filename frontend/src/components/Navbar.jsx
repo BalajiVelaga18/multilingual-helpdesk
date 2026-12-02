@@ -45,6 +45,9 @@ export default function Navbar() {
           >
             Routing rules
           </NavLink>
+          <NavLink to="/reports" className={linkStyle}>
+            Reports
+          </NavLink>
         </nav>
 
       </div>

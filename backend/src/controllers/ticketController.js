@@ -1,4 +1,4 @@
-
+const { calculateSlaDueAt } = require("../services/sla");
 const prisma = require("../db");
 const { randomUUID } = require("crypto");
 
@@ -94,6 +94,7 @@ async function createTicket(req, res) {
         queueId: queue.id,
         status: "OPEN",
         source: "WEB",
+        slaDueAt: calculateSlaDueAt(classification.urgency),
 
         messages: {
           create: {
