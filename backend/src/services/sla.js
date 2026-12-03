@@ -1,16 +1,17 @@
+const settings = require("../config/settings");
 
-const SLA_MINUTES = {
-  critical: 15,
-  high: 60,
-  medium: 240,
-  low: 1440,
-};
+const SLA_MINUTES = settings.sla;
 
-function calculateSlaDueAt(urgency, createdAt = new Date()) {
-  const minutes = SLA_MINUTES[urgency] ?? SLA_MINUTES.medium;
+function calculateSlaDueAt(
+  urgency,
+  createdAt = new Date()
+) {
+  const minutes =
+    SLA_MINUTES[urgency] ?? SLA_MINUTES.medium;
 
   return new Date(
-    new Date(createdAt).getTime() + minutes * 60 * 1000
+    new Date(createdAt).getTime() +
+      minutes * 60 * 1000
   );
 }
 
@@ -19,7 +20,8 @@ function getSlaStatus(ticket, now = new Date()) {
     return "NOT_SET";
   }
 
-  const deadline = new Date(ticket.slaDueAt).getTime();
+  const deadline =
+    new Date(ticket.slaDueAt).getTime();
 
   if (ticket.firstResponseAt) {
     return new Date(ticket.firstResponseAt).getTime() <= deadline

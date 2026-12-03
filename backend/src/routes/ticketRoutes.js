@@ -4,6 +4,7 @@ const express = require("express");
 const {
   createTicket,
   getTickets,
+  importTickets,
 } = require("../controllers/ticketController");
 
 const {
@@ -21,11 +22,22 @@ const {
   generateAiReply,
 } = require("../controllers/replyController");
 
+const {
+  authorize,
+} = require("../middleware/authMiddleware");
+
 const router = express.Router();
 
 // Ticket intake
 router.post("/", createTicket);
 router.get("/", getTickets);
+
+// Admin-only JSON import
+router.post(
+  "/import",
+  authorize("ADMIN"),
+  importTickets
+);
 
 // Agent workspace
 router.get("/:id", getTicketDetails);

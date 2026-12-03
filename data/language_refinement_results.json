@@ -1,0 +1,36 @@
+{
+  "method": "Offline language refinement",
+  "evaluatedAt": "2026-12-02T19:03:57.058Z",
+  "summary": {
+    "English": {
+      "samples": 120,
+      "before": "100.00%",
+      "after": "100.00%"
+    },
+    "Hindi": {
+      "samples": 120,
+      "before": "100.00%",
+      "after": "100.00%"
+    },
+    "Bangla": {
+      "samples": 120,
+      "before": "100.00%",
+      "after": "100.00%"
+    },
+    "Hinglish": {
+      "samples": 120,
+      "before": "80.83%",
+      "after": "100.00%"
+    },
+    "Banglish": {
+      "samples": 120,
+      "before": "100.00%",
+      "after": "100.00%"
+    },
+    "Overall": {
+      "samples": 600,
+      "before": "96.17%",
+      "after": "100.00%"
+    }
+  }
+}

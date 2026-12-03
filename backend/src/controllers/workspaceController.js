@@ -122,12 +122,12 @@ async function createMessage(req, res, messageType) {
       });
     }
 
-    const agent = await getAgent();
+    const agent = req.user;
 
     if (!agent) {
-      return res.status(500).json({
+      return res.status(401).json({
         success: false,
-        message: "Development agent not found.",
+        message: "Authentication required.",
       });
     }
 
@@ -267,12 +267,12 @@ async function updateStatus(req, res) {
       });
     }
 
-    const agent = await getAgent();
+    const agent = req.user;
 
     if (!agent) {
-      return res.status(500).json({
+      return res.status(401).json({
         success: false,
-        message: "Development agent not found.",
+        message: "Authentication required.",
       });
     }
 

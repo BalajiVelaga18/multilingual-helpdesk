@@ -1,15 +1,31 @@
+
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
+const { rateLimit } = require("express-rate-limit");
 
 const prisma = require("./db");
+
 const ticketRoutes = require("./routes/ticketRoutes");
 const queueRoutes = require("./routes/queueRoutes");
 const routingRuleRoutes = require("./routes/routingRuleRoutes");
 const reportRoutes = require("./routes/reportRoutes");
+const authRoutes = require("./routes/authRoutes");
+
+const {
+  authenticate,
+  authorize,
+} = require("./middleware/authMiddleware");
 
 const app = express();
+
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  throw new Error("Configure a secure JWT_SECRET in .env");
+}
+
+app.use(helmet());
 
 app.use(
   cors({
@@ -20,6 +36,32 @@ app.use(
 );
 
 app.use(express.json({ limit: "100kb" }));
+
+// General API rate limit
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many requests. Try again later.",
+  },
+});
+
+app.use("/api", apiLimiter);
+
+// Public ticket submission rate limit
+const ticketLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many ticket submissions. Try again later.",
+  },
+});
 
 // Health check
 app.get("/api/health", async (req, res) => {
@@ -38,11 +80,49 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
-// Ticket routes
-app.use("/api/tickets", ticketRoutes);
-app.use("/api/queues", queueRoutes);
-app.use("/api/routing-rules", routingRuleRoutes);
-app.use("/api/reports", reportRoutes);
+// Authentication
+app.use("/api/auth", authRoutes);
+
+// Only customer ticket submission is public.
+app.use(
+  "/api/tickets",
+  (req, res, next) => {
+    if (
+      req.method === "POST" &&
+      req.path === "/"
+    ) {
+      return ticketLimiter(req, res, next);
+    }
+
+    return authenticate(req, res, () => {
+      authorize("ADMIN", "AGENT")(req, res, next);
+    });
+  },
+  ticketRoutes
+);
+
+// Agent and admin access
+app.use(
+  "/api/queues",
+  authenticate,
+  authorize("ADMIN", "AGENT"),
+  queueRoutes
+);
+
+// Admin-only access
+app.use(
+  "/api/routing-rules",
+  authenticate,
+  authorize("ADMIN"),
+  routingRuleRoutes
+);
+
+app.use(
+  "/api/reports",
+  authenticate,
+  authorize("ADMIN"),
+  reportRoutes
+);
 
 // Unknown routes
 app.use((req, res) => {

@@ -46,15 +46,12 @@ async function correctTicket(req, res) {
       });
     }
 
-    // Temporary agent until authentication is implemented
-    const agent = await prisma.user.findUnique({
-      where: { email: "agent@example.com" },
-    });
+    const agent = req.user;
 
     if (!agent) {
-      return res.status(503).json({
+      return res.status(401).json({
         success: false,
-        message: "Development agent is not configured.",
+        message: "Authentication required.",
       });
     }
 

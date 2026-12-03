@@ -1,0 +1,364 @@
+{
+  "evaluatedAt": "2026-12-02T19:14:49.169Z",
+  "model": "qwen2.5:7b",
+  "summary": {
+    "English": {
+      "samples": 4,
+      "language": "100.00%",
+      "script": "100.00%",
+      "category": "100.00%"
+    },
+    "Hindi": {
+      "samples": 4,
+      "language": "100.00%",
+      "script": "100.00%",
+      "category": "100.00%"
+    },
+    "Bangla": {
+      "samples": 4,
+      "language": "100.00%",
+      "script": "100.00%",
+      "category": "100.00%"
+    },
+    "Hinglish": {
+      "samples": 4,
+      "language": "100.00%",
+      "script": "100.00%",
+      "category": "100.00%"
+    },
+    "Banglish": {
+      "samples": 4,
+      "language": "100.00%",
+      "script": "100.00%",
+      "category": "100.00%"
+    },
+    "Overall": {
+      "samples": 20,
+      "language": "100.00%",
+      "script": "100.00%",
+      "category": "100.00%"
+    }
+  },
+  "results": [
+    {
+      "languageForm": "English",
+      "message": "My subscription was renewed twice this morning.",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing"
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "English",
+      "message": "The dashboard freezes whenever I upload a document.",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical"
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "English",
+      "message": "I need to change the email linked to my profile.",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account"
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "English",
+      "message": "Is customer support available on Sundays?",
+      "expected": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other"
+      },
+      "predicted": {
+        "language": "en",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.95
+      }
+    },
+    {
+      "languageForm": "Hindi",
+      "message": "मेरे बैंक खाते से दो बार पैसे कट गए हैं।",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.92
+      }
+    },
+    {
+      "languageForm": "Hindi",
+      "message": "फाइल अपलोड करते समय ऐप बंद हो जाता है।",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "technical",
+        "urgency": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Hindi",
+      "message": "मुझे अपने खाते का ईमेल बदलना है।",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Hindi",
+      "message": "आपकी सहायता सेवा रविवार को उपलब्ध है क्या?",
+      "expected": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "other"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Devanagari",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Bangla",
+      "message": "আমার কার্ড থেকে দুইবার টাকা কেটে নেওয়া হয়েছে।",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.92
+      }
+    },
+    {
+      "languageForm": "Bangla",
+      "message": "ছবি আপলোড করলে অ্যাপ বন্ধ হয়ে যাচ্ছে।",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "technical",
+        "urgency": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Bangla",
+      "message": "আমি আমার অ্যাকাউন্টের ইমেইল পরিবর্তন করতে চাই।",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Bangla",
+      "message": "রবিবার কি আপনাদের সাপোর্ট খোলা থাকে?",
+      "expected": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "other"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Bengali",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.85
+      }
+    },
+    {
+      "languageForm": "Hinglish",
+      "message": "Kal subscription renew hua tha lekin paise do baar kat gaye.",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Hinglish",
+      "message": "Document upload karte hi mera dashboard freeze ho jata hai.",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "medium",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Hinglish",
+      "message": "Mujhe apne profile ka email change karna hai.",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Hinglish",
+      "message": "Sunday ko support team se baat kar sakta hun kya?",
+      "expected": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "other"
+      },
+      "predicted": {
+        "language": "hi",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.85
+      }
+    },
+    {
+      "languageForm": "Banglish",
+      "message": "Kal amar card theke duibar taka kete niyeche.",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "billing",
+        "urgency": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Banglish",
+      "message": "File upload korlei app bondho hoye jacche.",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "technical",
+        "urgency": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Banglish",
+      "message": "Ami amar profile er email change korte chai.",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "account",
+        "urgency": "low",
+        "confidence": 0.9
+      }
+    },
+    {
+      "languageForm": "Banglish",
+      "message": "Robibar ki apnader support team khola thake?",
+      "expected": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other"
+      },
+      "predicted": {
+        "language": "bn",
+        "script": "Latin",
+        "category": "other",
+        "urgency": "low",
+        "confidence": 0.85
+      }
+    }
+  ]
+}

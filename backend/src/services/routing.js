@@ -1,5 +1,6 @@
 
 const prisma = require("../db");
+const settings = require("../config/settings");
 
 const SECURITY_PATTERN =
   /\b(hack(?:ed|ing)?|ransomware|unauthorized access|account takeover)\b|हैक|रैनसमवेयर|হ্যাক|র‍্যানসমওয়্যার/iu;
@@ -16,19 +17,21 @@ function applySecurityOverride(classification, text) {
   return classification;
 }
 
-async function getQueue(name) {
-  const queue = await prisma.queue.findUnique({
+async function getQueue(name, db = prisma) {
+  const queue = await db.queue.findUnique({
     where: { name },
   });
 
   if (!queue) {
-    throw new Error(`${name} queue not found. Run seeding.`);
+    throw new Error(
+      `${name} queue not found. Run seeding.`
+    );
   }
 
   return queue;
 }
 
-async function routeTicket(classification) {
+async function routeTicket(classification, db = prisma) {
   const {
     category,
     urgency,
@@ -36,31 +39,35 @@ async function routeTicket(classification) {
     confidence,
   } = classification;
 
-  // Priority 1: Critical security incidents
+  // Critical security incidents
   if (
     category === "security_incident" &&
     urgency === "critical"
   ) {
-    return getQueue("Security");
+    return getQueue("Security", db);
   }
 
-  // Priority 2: Low-confidence classification
-  const threshold = Number(
-    process.env.ROUTING_MIN_CONFIDENCE || 0.75
-  );
+  // Low-confidence classification
+  const threshold = settings.routing.minConfidence;
 
   if (confidence < threshold) {
-    return getQueue("Triage");
+    return getQueue("Triage", db);
   }
 
-  // Priority 3: Configurable routing rules
-  const rules = await prisma.routingRule.findMany({
-    where: { isActive: true },
+  // Configurable routing rules
+  const rules = await db.routingRule.findMany({
+    where: {
+      isActive: true,
+    },
+
     orderBy: [
       { priority: "desc" },
       { id: "asc" },
     ],
-    include: { queue: true },
+
+    include: {
+      queue: true,
+    },
   });
 
   for (const rule of rules) {
@@ -75,8 +82,7 @@ async function routeTicket(classification) {
     }
   }
 
-  // Priority 4: No matching rule
-  return getQueue("Triage");
+  return getQueue("Triage", db);
 }
 
 module.exports = {

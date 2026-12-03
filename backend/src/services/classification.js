@@ -1,4 +1,11 @@
 
+const settings = require("../config/settings");
+
+// NEW: Roman Hindi language refinement
+const {
+  refineLanguage,
+} = require("./languageDetection");
+
 const LANGUAGES = ["en", "hi", "bn"];
 
 const SCRIPTS = ["Latin", "Devanagari", "Bengali"];
@@ -185,6 +192,7 @@ or urgency is ambiguous.
 Do not include explanations or markdown.
 `;
 
+// Detect the dominant writing script
 function detectScript(text) {
   const counts = {
     Devanagari: (text.match(/[\u0900-\u097F]/g) || []).length,
@@ -199,6 +207,7 @@ function detectScript(text) {
     : null;
 }
 
+// Validate classification labels and confidence
 function validateClassification(result) {
   return (
     result !== null &&
@@ -215,22 +224,26 @@ function validateClassification(result) {
   );
 }
 
+// Classify customer support tickets
 async function classifyTicket(subject, message) {
   const text = `${subject}\n${message}`;
   const script = detectScript(text);
 
   try {
     const response = await fetch(
-      `${process.env.OLLAMA_URL || "http://localhost:11434"}/api/chat`,
+      `${settings.ollama.url}/api/chat`,
       {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
-          model: process.env.OLLAMA_MODEL || "qwen2.5:7b",
+          model: settings.ollama.model,
           stream: false,
           format: "json",
+
           messages: [
             {
               role: "system",
@@ -238,55 +251,88 @@ async function classifyTicket(subject, message) {
             },
             {
               role: "user",
-              content: JSON.stringify({ subject, message }),
+              content: JSON.stringify({
+                subject,
+                message,
+              }),
             },
           ],
+
           options: {
             temperature: 0,
             num_predict: 200,
           },
         }),
-        signal: AbortSignal.timeout(120000),
+
+        signal: AbortSignal.timeout(
+          settings.ollama.timeout
+        ),
       }
     );
 
     if (!response.ok) {
-      throw new Error(`Ollama returned ${response.status}`);
+      throw new Error(
+        `Ollama returned ${response.status}`
+      );
     }
 
     const data = await response.json();
-    const result = JSON.parse(data.message.content);
 
-    // Ensure the model returned a JSON object.
+    // UPDATED: let allows language refinement
+    let result = JSON.parse(data.message.content);
+
+    // Ensure the model returned a JSON object
     if (
       !result ||
       typeof result !== "object" ||
       Array.isArray(result)
     ) {
-      throw new Error("Model output is not a JSON object");
+      throw new Error(
+        "Model output is not a JSON object"
+      );
     }
 
-    // Apply deterministic script detection before validation.
+    // Apply deterministic script detection
     if (script) {
       result.script = script;
     }
 
-    // Correct the language for native scripts.
+    // Correct language for native Hindi script
     if (script === "Devanagari") {
       result.language = "hi";
     }
 
+    // Correct language for native Bangla script
     if (script === "Bengali") {
       result.language = "bn";
     }
 
-    // Validate the corrected classification.
+    // NEW: Improve Hinglish language detection
+    result = refineLanguage(
+      result,
+      subject,
+      message
+    );
+
+    // Validate the refined classification
     if (!validateClassification(result)) {
       console.error("Invalid model output:", {
-        languageValid: LANGUAGES.includes(result.language),
-        scriptValid: SCRIPTS.includes(result.script),
-        categoryValid: CATEGORIES.includes(result.category),
-        urgencyValid: URGENCIES.includes(result.urgency),
+        languageValid: LANGUAGES.includes(
+          result.language
+        ),
+
+        scriptValid: SCRIPTS.includes(
+          result.script
+        ),
+
+        categoryValid: CATEGORIES.includes(
+          result.category
+        ),
+
+        urgencyValid: URGENCIES.includes(
+          result.urgency
+        ),
+
         confidenceValid:
           typeof result.confidence === "number" &&
           Number.isFinite(result.confidence) &&
@@ -294,7 +340,9 @@ async function classifyTicket(subject, message) {
           result.confidence <= 1,
       });
 
-      throw new Error("Invalid classification output");
+      throw new Error(
+        "Invalid classification output"
+      );
     }
 
     return {
@@ -306,12 +354,20 @@ async function classifyTicket(subject, message) {
     };
 
   } catch (error) {
-    console.error("Classification failed:", error.message);
+    console.error(
+      "Classification failed:",
+      error.message
+    );
 
+    // Safe fallback for failed classifications
     return {
       language:
-        script === "Devanagari" ? "hi" :
-        script === "Bengali" ? "bn" : null,
+        script === "Devanagari"
+          ? "hi"
+          : script === "Bengali"
+          ? "bn"
+          : null,
+
       script,
       category: null,
       urgency: null,
