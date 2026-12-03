@@ -21,6 +21,7 @@ export default function TicketWorkspace({
 }) {
   const [ticket, setTicket] = useState(null);
   const [reply, setReply] = useState("");
+  const [draftSource, setDraftSource] = useState(null);
   const [note, setNote] = useState("");
   const [mode, setMode] = useState("reply");
   const [loading, setLoading] = useState(true);
@@ -36,6 +37,11 @@ export default function TicketWorkspace({
   useEffect(() => {
     setLoading(true);
     setError("");
+    setSuccess("");
+    setReply("");
+    setDraftSource(null);
+    setNote("");
+    setMode("reply");
 
     loadTicket()
       .catch((err) => {
@@ -71,8 +77,14 @@ export default function TicketWorkspace({
       );
 
       setReply(response.data.draft);
+      setDraftSource(response.data.source || null);
       setMode("reply");
-      setSuccess("Draft generated. Review it before sending.");
+
+      setSuccess(
+        response.data.source === "TEMPLATE"
+          ? "Template draft provided. Personalize it before sending."
+          : "AI draft generated. Review it before sending."
+      );
     });
   }
 
@@ -83,7 +95,10 @@ export default function TicketWorkspace({
       });
 
       setReply("");
+      setDraftSource(null);
+
       await loadTicket();
+
       setSuccess("Reply saved successfully.");
     });
   }
@@ -286,14 +301,49 @@ export default function TicketWorkspace({
                       </p>
                     )}
 
+                    {/* Generated draft source */}
+                    {draftSource && reply.trim() && (
+                      <div
+                        role="status"
+                        className={`mb-3 rounded-lg border p-3 text-sm ${
+                          draftSource === "TEMPLATE"
+                            ? "border-amber-200 bg-amber-50 text-amber-800"
+                            : "border-violet-200 bg-violet-50 text-violet-800"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles size={16} />
+
+                          <p className="font-semibold">
+                            {draftSource === "TEMPLATE"
+                              ? "Template fallback draft"
+                              : "AI-generated draft"}
+                          </p>
+                        </div>
+
+                        <p className="mt-1 text-xs leading-relaxed">
+                          {draftSource === "TEMPLATE"
+                            ? "The AI could not produce a valid reply. A multilingual template has been provided. Personalize it for this customer."
+                            : "Review the language, accuracy and instructions before sending."}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Editable reply */}
                     <textarea
                       rows={6}
                       maxLength={5000}
                       value={reply}
                       disabled={disabled || resolved}
-                      onChange={(e) =>
-                        setReply(e.target.value)
-                      }
+                      onChange={(e) => {
+                        const value = e.target.value;
+
+                        setReply(value);
+
+                        if (!value.trim()) {
+                          setDraftSource(null);
+                        }
+                      }}
                       placeholder="Write a reply or generate an AI draft..."
                       className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-blue-500 disabled:bg-slate-50"
                     />
@@ -307,7 +357,7 @@ export default function TicketWorkspace({
                           if (
                             !reply.trim() ||
                             window.confirm(
-                              "Replace the current reply with an AI draft?"
+                              "Replace the current reply with a new draft?"
                             )
                           ) {
                             generateDraft();
@@ -349,7 +399,7 @@ export default function TicketWorkspace({
                     </div>
 
                     <p className="mt-3 text-xs text-slate-500">
-                      Always review AI-generated replies before sending.
+                      Always review and personalize generated drafts before sending.
                     </p>
                   </>
                 ) : (
@@ -562,6 +612,9 @@ export default function TicketWorkspace({
 
                         TICKET_STATUS_UPDATED:
                           "Status updated",
+
+                        SAMPLE_SEEDED:
+                          "Sample ticket created",
                       };
 
                       return (

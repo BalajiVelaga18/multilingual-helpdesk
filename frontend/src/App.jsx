@@ -6,7 +6,10 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import { AuthProvider } from "./context/AuthContext";
+import {
+  AuthProvider,
+  useAuth,
+} from "./context/AuthContext";
 
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -18,6 +21,25 @@ import Reports from "./pages/Reports";
 import Login from "./pages/Login";
 import ImportTickets from "./pages/ImportTickets";
 
+// Public pages are intended for unauthenticated users.
+function PublicRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="py-16 text-center text-slate-500">
+        Loading...
+      </div>
+    );
+  }
+
+  if (user) {
+    return <Navigate to="/agent" replace />;
+  }
+
+  return children;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -27,15 +49,24 @@ export default function App() {
 
         <Routes>
 
-          {/* Public routes */}
+          {/* Public customer portal */}
           <Route
             path="/"
-            element={<SubmitTicket />}
+            element={
+              <PublicRoute>
+                <SubmitTicket />
+              </PublicRoute>
+            }
           />
 
+          {/* Staff login */}
           <Route
             path="/login"
-            element={<Login />}
+            element={
+              <PublicRoute>
+                <Login />
+              </PublicRoute>
+            }
           />
 
           {/* Agent and admin access */}

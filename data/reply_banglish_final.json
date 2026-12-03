@@ -1,0 +1,100 @@
+{
+  "evaluatedAt": "2026-12-03T19:40:56.956Z",
+  "model": "qwen2.5:7b",
+  "reviewMethod": "Automated validation with AI-assisted linguistic review pending",
+  "humanValidated": false,
+  "languageFilter": "banglish",
+  "total": 5,
+  "llmSuccess": 0,
+  "templateSuccess": 5,
+  "successful": 5,
+  "failed": 0,
+  "llmSuccessRate": 0,
+  "draftAvailabilityRate": 100,
+  "elapsedMinutes": 0,
+  "perLanguage": {
+    "Banglish": {
+      "total": 5,
+      "llm": 0,
+      "template": 5,
+      "failed": 0
+    }
+  },
+  "results": [
+    {
+      "id": 16,
+      "languageForm": "Banglish",
+      "language": "bn",
+      "script": "Latin",
+      "category": "billing",
+      "urgency": "medium",
+      "customerMessage": "Amar account theke dui bar taka kete niyeche. Refund chai.",
+      "generatedReply": "Payment-er shomosshar jonno amra dukhito. Onugroho kore transaction ID, tarikh ebong takar poriman janan, jate bishoyti jachai kora jay. Apnar PIN ba OTP share korben na.",
+      "source": "TEMPLATE",
+      "attempts": null,
+      "fallbackReason": "MODEL_ERROR",
+      "generationStatus": "SUCCESS",
+      "review": null
+    },
+    {
+      "id": 17,
+      "languageForm": "Banglish",
+      "language": "bn",
+      "script": "Latin",
+      "category": "technical",
+      "urgency": "high",
+      "customerMessage": "App bar bar crash korche, ami kaj korte parchi na.",
+      "generatedReply": "Ei technical shomosshar jonno amra dukhito. Shombhob hole app-ti bondho kore abar khulun ebong official update ache kina dekhun. Shomossha thakle device model, app version ebong error message janan.",
+      "source": "TEMPLATE",
+      "attempts": null,
+      "fallbackReason": "MODEL_ERROR",
+      "generationStatus": "SUCCESS",
+      "review": null
+    },
+    {
+      "id": 18,
+      "languageForm": "Banglish",
+      "language": "bn",
+      "script": "Latin",
+      "category": "security_incident",
+      "urgency": "critical",
+      "customerMessage": "Amar account hack hoye geche. Onno keu use korche.",
+      "generatedReply": "Apnar account-er nirapotta niye amra chintito. Account access korte parle password change korun ebong two-factor authentication chalu korun. Access korte na parle account recovery option byabohar korun. Password ba OTP karo sathe share korben na.",
+      "source": "TEMPLATE",
+      "attempts": null,
+      "fallbackReason": "MODEL_ERROR",
+      "generationStatus": "SUCCESS",
+      "review": null
+    },
+    {
+      "id": 19,
+      "languageForm": "Banglish",
+      "language": "bn",
+      "script": "Latin",
+      "category": "account",
+      "urgency": "medium",
+      "customerMessage": "Ami password reset korte parchi na.",
+      "generatedReply": "Account-er shomosshar jonno amra dukhito. Apnar registered email address jachai korun ebong proyojone account recovery option byabohar korun. Reset email na pele spam folder-o dekhun.",
+      "source": "TEMPLATE",
+      "attempts": null,
+      "fallbackReason": "MODEL_ERROR",
+      "generationStatus": "SUCCESS",
+      "review": null
+    },
+    {
+      "id": 20,
+      "languageForm": "Banglish",
+      "language": "bn",
+      "script": "Latin",
+      "category": "other",
+      "urgency": "low",
+      "customerMessage": "Apnader customer support kokhon available thake?",
+      "generatedReply": "Amader sathe jogajog korar jonno dhonnobad. Apnar proshner shothik uttor dewar jonno amader kache ekhono porjapto nishchit tothyo nei. Onugroho kore proyojoniyo aro tothyo janan, jate apnar request review kora jay.",
+      "source": "TEMPLATE",
+      "attempts": null,
+      "fallbackReason": "MODEL_ERROR",
+      "generationStatus": "SUCCESS",
+      "review": null
+    }
+  ]
+}

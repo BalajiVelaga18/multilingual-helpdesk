@@ -13,8 +13,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
-  const { user, logout, isAdmin, loading } =
-    useAuth();
+  const { user, logout, isAdmin, loading } = useAuth();
 
   const navigate = useNavigate();
 
@@ -32,43 +31,41 @@ export default function Navbar() {
 
   return (
     <header className="border-b border-slate-200 bg-white">
-
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
 
         {/* Logo */}
         <div className="flex items-center gap-2">
-
-          <Headset
-            className="text-blue-600"
-            size={28}
-          />
+          <Headset className="text-blue-600" size={28} />
 
           <span className="text-xl font-bold">
             Helpdesk
           </span>
-
         </div>
 
         {/* Navigation */}
         <nav className="flex flex-wrap items-center gap-2">
 
-          <NavLink
-            to="/"
-            end
-            className={linkStyle}
-          >
-            Submit ticket
-          </NavLink>
+          {/* Public navigation */}
+          {!user && !loading && (
+            <>
+              <NavLink to="/" end className={linkStyle}>
+                Submit ticket
+              </NavLink>
 
+              <NavLink to="/login" className={linkStyle}>
+                Staff login
+              </NavLink>
+            </>
+          )}
+
+          {/* Staff navigation */}
           {user && (
-            <NavLink
-              to="/agent"
-              className={linkStyle}
-            >
+            <NavLink to="/agent" className={linkStyle}>
               Agent workspace
             </NavLink>
           )}
 
+          {/* Administrator navigation */}
           {isAdmin && (
             <>
               <NavLink
@@ -79,28 +76,19 @@ export default function Navbar() {
               </NavLink>
 
               <NavLink
-                to="/reports"
-                className={linkStyle}
-              >
-                Reports
-              </NavLink>
-
-              <NavLink
                 to="/admin/import"
                 className={linkStyle}
               >
                 Import tickets
               </NavLink>
-            </>
-          )}
 
-          {!user && !loading && (
-            <NavLink
-              to="/login"
-              className={linkStyle}
-            >
-              Staff login
-            </NavLink>
+              <NavLink
+                to="/reports"
+                className={linkStyle}
+              >
+                Reports
+              </NavLink>
+            </>
           )}
 
         </nav>
@@ -110,7 +98,6 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
 
             <div className="flex items-center gap-2">
-
               <UserCircle
                 size={28}
                 className="text-slate-400"
@@ -127,7 +114,6 @@ export default function Navbar() {
                     : "Support Agent"}
                 </p>
               </div>
-
             </div>
 
             <button

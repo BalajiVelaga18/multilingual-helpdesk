@@ -1,6 +1,9 @@
 
 const prisma = require("../db");
-const { generateReply } = require("../services/replyGeneration");
+
+const {
+  generateReply,
+} = require("../services/replyGeneration");
 
 async function generateAiReply(req, res) {
   try {
@@ -36,23 +39,36 @@ async function generateAiReply(req, res) {
     if (ticket.status === "RESOLVED") {
       return res.status(409).json({
         success: false,
-        message: "Reopen the ticket before drafting a reply.",
+        message:
+          "Reopen the ticket before drafting a reply.",
       });
     }
 
-    const draft = await generateReply(ticket);
+    const result = await generateReply(ticket);
 
     return res.json({
       success: true,
-      draft,
+      draft: result.draft,
+      source: result.source,
+      attempts: result.attempts,
+      fallbackReason: result.fallbackReason,
+
+      message:
+        result.source === "LLM"
+          ? "AI draft generated. Review before sending."
+          : "A template draft was provided because AI generation failed. Review and personalize it before sending.",
     });
 
   } catch (error) {
-    console.error("AI reply generation failed:", error.message);
+    console.error(
+      "Reply generation failed:",
+      error.message
+    );
 
     return res.status(502).json({
       success: false,
-      message: "Unable to generate reply. Check Ollama or write a manual reply.",
+      message:
+        "Unable to generate a reply. Please write a manual response.",
     });
   }
 }
