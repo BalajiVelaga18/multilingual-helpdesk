@@ -261,3 +261,27 @@ The following workflows were verified during development and final manual testin
 - Final release ZIP installation testing remains to be recorded.
 - Backend dependency audit findings remain unresolved.
 - The application is not intended for production deployment without further security and reliability testing.
+
+### Final Release Installation Verification
+
+- Created the versioned v1.0.0 release ZIP from committed source code.
+- Extracted the release into a fresh installation directory.
+- Verified that private environment files, installed dependencies and the local database were excluded.
+- Successfully generated new environment files and random staff credentials.
+- Applied both Prisma database migrations.
+- Created six support queues, two staff accounts and five default routing rules.
+- Successfully loaded all 600 labelled sample tickets.
+- Verified balanced language and category distributions.
+- Completed sample seeding without performing any LLM calls.
+- Passed all 45 automated tests.
+- Successfully completed the frontend production build.
+- Verified Ollama connectivity and Qwen2.5 7B model availability.
+- Completed all 12 setup stages in 1.70 minutes (102 seconds).
+
+The installation was performed in a fresh directory on the development laptop using the release ZIP and documented setup instructions.
+
+Node.js, Ollama and the required AI model were already installed. Prerequisite installation and model download times were excluded.
+
+Installation on a separate physical machine has not been independently verified.
+
+The backend dependency audit reported six unresolved vulnerabilities, while the frontend reported zero vulnerabilities.

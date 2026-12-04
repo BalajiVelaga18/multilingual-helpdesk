@@ -165,11 +165,38 @@ Existing environment files, accounts and routing rules are preserved.
 
 Sample tickets are not duplicated when setup is run again.
 
-The initial clean-directory installation completed in approximately 1.31 minutes on the development laptop with Node.js, Ollama and the model already installed.
+### Release Installation Verification
 
-That installation used the earlier ten-ticket seed version. The updated 600-ticket seeding script has subsequently been tested successfully.
+The v1.0.0 release ZIP was extracted into a fresh directory and installed using only the documented setup instructions.
 
-The installation time does not include prerequisite installation or model downloads. Installation on a separate clean machine has not been independently verified.
+Before installation, the extracted directory contained no generated environment files, installed dependencies or SQLite database.
+
+All 12 setup stages completed successfully.
+
+| Verification | Result |
+|---|---|
+| Operating system | Windows 11 |
+| Node.js version | 22.16.0 |
+| Installation time | 1.70 minutes (102 seconds) |
+| Environment generation | Successful |
+| Database migrations | 2 applied successfully |
+| Support queues | 6 created |
+| Staff accounts | 2 created |
+| Default routing rules | 5 created |
+| Sample tickets | 600/600 loaded |
+| LLM calls during seeding | 0 |
+| Automated tests | 45/45 passed |
+| Frontend production build | Successful |
+| Ollama connectivity | Verified |
+| AI model | qwen2.5:7b |
+
+The measured setup time was below the assessment target of 15 minutes.
+
+The test was conducted in a fresh directory on the development laptop, with Node.js, Ollama and the required model already installed.
+
+Prerequisite installation and model download times are not included in the measured setup time. Installation on a separate physical machine has not been independently verified.
+
+The backend dependency audit reported six unresolved vulnerabilities (four high and two moderate). The frontend dependency audit reported zero vulnerabilities.
 
 ### Step 5: Start the Backend
 
@@ -420,7 +447,7 @@ The administrator reports page displays:
 Routing accuracy is estimated using recorded queue corrections:
 
 Routing accuracy estimate =
-(Unchanged live classified tickets / Total live classified tickets) × 100
+(Unchanged live classified tickets / Total live classified tickets) Ã— 100
 
 An unchanged ticket is not necessarily a correctly routed ticket. This metric is an operational estimate rather than independently verified accuracy.
 
@@ -504,7 +531,7 @@ npm test
 | SLA tracking | 11 | 0 |
 | Total | 45 | 0 |
 
-All 45 automated tests passed during development.
+All 45 automated tests passed during development, final regression testing and installation from the release ZIP.
 
 Routing unit tests use a simulated database without modifying actual ticket records.
 
@@ -783,9 +810,9 @@ Ollama and Node.js can be uninstalled separately through the operating system if
 
 ## Documentation
 
-- CHANGELOG.md — Development history.
-- ACCURACY_REPORT.md — Classification evaluation.
-- REPLY_VALIDATION.md — Multilingual reply evaluation.
+- CHANGELOG.md â€” Development history.
+- ACCURACY_REPORT.md â€” Classification evaluation.
+- REPLY_VALIDATION.md â€” Multilingual reply evaluation.
 
 ## Release
 
