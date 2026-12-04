@@ -1,50 +1,136 @@
 
-## Day 4 – 3 December 2026
+# Changelog
+
+Development history of the Multilingual AI Helpdesk.
+
+## Version 1.0.0 — 4 December 2026
+
+Initial release prepared for the Cehpoint AI Engineering Intern practical assessment.
+
+The application supports multilingual ticket intake, AI classification, configurable routing, agent workflows, editable reply generation, SLA tracking, reporting and automated installation.
+
+## Day 1 — 30 November 2026
 
 ### Added
-- JWT-based authentication for administrators and support agents.
-- Password hashing using bcrypt.
-- Role-based authorization for protected API endpoints.
-- Login page, logout functionality and protected frontend routes.
-- API rate limiting and login attempt restrictions.
-- Security headers using Helmet.
-- Email-style JSON ticket import with validation and individual import results.
-- Centralized configuration for AI model endpoints, routing and SLA settings.
-- Roman Hindi language refinement to improve Hinglish detection.
-- 45 automated tests covering classification, language detection, routing and SLA tracking.
-- Fresh multilingual evaluation using 20 newly written tickets.
-- One-command installation using `node setup.js`.
-- Automatic environment configuration and secure credential generation.
-- Default administrator and support agent accounts.
-- 10 multilingual demonstration tickets.
-- Backend and frontend environment configuration templates.
 
-### Improved
-- Replaced the temporary development agent with authenticated user identities.
-- Restricted routing rule management, ticket imports and reports to administrators.
-- Improved input validation and API security.
-- Improved Hinglish language detection using grammatical markers.
-- Refactored the routing service to support dependency injection for testing.
-- Updated database seeding to preserve existing accounts and passwords.
-- Prevented duplicate demonstration tickets during repeated seeding.
-- Preserved existing environment files and default routing rules during setup.
-- Updated README with installation, configuration, usage, testing, troubleshooting and uninstallation instructions.
+- Initialized the React frontend and Node.js backend.
+- Configured SQLite with Prisma ORM.
+- Designed database models for users, queues, tickets, messages, routing rules, corrections and audit logs.
+- Generated 600 labelled synthetic support tickets.
+- Included English, Hindi, Bangla, Hinglish and Banglish.
+- Created six support queues.
+- Implemented the public ticket submission form.
+- Added unique ticket number generation.
+- Created initial ticket listing and queue views.
 
 ### Tested
-- Administrator and agent authentication.
-- Role-based frontend navigation and protected routes.
+
+- Database connectivity.
+- Database migrations.
+- Ticket creation.
+- Ticket number generation.
+- Frontend and backend integration.
+- Initial queue assignment.
+
+## Day 2 — 1 December 2026
+
+### Added
+
+- Local AI integration using Ollama and Qwen2.5 7B.
+- Automatic language and script detection.
+- Category and urgency classification.
+- Classification confidence scores.
+- Configurable routing rules.
+- Low-confidence Triage queue.
+- Critical security incident override.
+- Administrator routing rule editor.
+- Agent classification correction workflow.
+- Ticket rerouting and correction reasons.
+- Correction records and audit history.
+- Classification evaluation scripts.
+
+### Improved
+
+- Classification prompts using observed evaluation errors.
+- Category and urgency classification performance.
+- Classification output validation.
+- Routing rule matching and priority handling.
+
+### Evaluation Results
+
+| Metric | Baseline | Improved Prompt |
+|---|---:|---:|
+| Language | 99.50% | 96.17% |
+| Script | 100% | 100% |
+| Category | 81.00% | 92.00% |
+| Urgency | 51.67% | 73.33% |
+
+The improved prompt increased category and urgency accuracy but reduced Hinglish language detection accuracy.
+
+## Day 3 — 2 December 2026
+
+### Added
+
+- Agent workspace with queue filtering.
+- Ticket conversation history.
+- Internal support notes.
+- Ticket status management.
+- First-response timestamps.
+- Resolution timestamps.
+- Urgency-based SLA deadlines.
+- Live SLA countdown.
+- Multilingual AI reply generation.
+- Editable reply drafts.
+- Ticket activity history.
+- Administrator reports page.
+- Language, category and queue distribution reports.
+- Correction-based routing accuracy estimates.
+- Average response and resolution times.
+- SLA compliance reporting.
+
+### Tested
+
+- Ticket conversation workflow.
+- AI reply generation and editing.
+- Internal note creation.
+- Ticket status updates.
+- SLA tracking.
+- Activity history.
+- Reports and correction statistics.
+
+## Day 4 — 3 December 2026
+
+### Added
+
+- JWT authentication for administrators and support agents.
+- Password hashing using bcrypt.
+- Role-based authorization.
+- Login and logout functionality.
+- Protected frontend routes.
+- API and login rate limiting.
+- Helmet security headers.
 - Email-style JSON ticket import.
-- Multilingual classification after language refinement.
-- Language detection and classification validation.
-- Critical security incident routing.
-- Low-confidence routing to Triage.
-- Routing rule priorities and confidence thresholds.
-- SLA deadline calculation and compliance tracking.
-- One-command installation on the development laptop.
-- Database migrations and sample data seeding.
-- Frontend production build.
-- Ollama connectivity and model availability.
-- Backend and frontend dependency security audits.
+- Individual import validation results.
+- Centralized AI, routing and SLA configuration.
+- Roman Hindi language refinement.
+- 45 automated tests.
+- Fresh multilingual evaluation using 20 tickets.
+- One-command installation using node setup.js.
+- Automatic environment configuration.
+- Secure credential generation.
+- Default staff accounts.
+- Ten initial demonstration tickets.
+- Backend and frontend environment templates.
+
+### Improved
+
+- Replaced temporary development identities with authenticated users.
+- Restricted routing rules, imports and reports to administrators.
+- Improved API input validation.
+- Refactored routing logic to support dependency injection in tests.
+- Preserved existing accounts, passwords and environment files during setup.
+- Prevented duplicate sample tickets.
+- Updated installation and troubleshooting documentation.
 
 ### Automated Test Results
 
@@ -56,64 +142,122 @@
 | SLA tracking | 11 | 0 |
 | Total | 45 | 0 |
 
-### Language Detection Improvement
+### Evaluation Results
 
-Offline evaluation using saved predictions from the 600-ticket dataset:
+- Full evaluation language accuracy: 96.17%.
+- Offline language refinement accuracy: 100%.
+- Hinglish language accuracy improved from 80.83% to 100% through offline refinement.
+- Fresh evaluation: 20/20 correct language, script and category predictions.
+- Urgency was not measured in the fresh evaluation.
 
-| Language | Before Refinement | After Refinement |
-|---|---:|---:|
-| English | 100% | 100% |
-| Hindi | 100% | 100% |
-| Bangla | 100% | 100% |
-| Hinglish | 80.83% | 100% |
-| Banglish | 100% | 100% |
-| Overall | 96.17% | 100% |
-
-The language refinement was evaluated using existing predictions rather than rerunning the complete dataset.
-
-### Fresh Evaluation Results
-
-| Language | Samples | Language Accuracy | Script Accuracy | Category Accuracy |
-|---|---:|---:|---:|---:|
-| English | 4 | 100% | 100% | 100% |
-| Hindi | 4 | 100% | 100% | 100% |
-| Bangla | 4 | 100% | 100% | 100% |
-| Hinglish | 4 | 100% | 100% | 100% |
-| Banglish | 4 | 100% | 100% | 100% |
-| Overall | 20 | 100% | 100% | 100% |
-
-All 20 fresh samples passed language, script and category classification. Urgency was not measured in this evaluation.
+The language refinement evaluation reused saved model predictions rather than rerunning the complete dataset.
 
 ### Installation Results
-- All 12 setup steps completed successfully.
-- Installation completed in approximately 2 minutes on the development laptop.
-- Six support queues and five default routing rules were available.
-- Existing administrator and agent accounts were preserved.
-- 10 demonstration tickets were created.
+
+- All 12 setup steps completed.
+- Installation took approximately two minutes on the development laptop.
+- Database migrations completed successfully.
 - All 45 automated tests passed.
-- Frontend production build completed successfully.
-- Ollama and Qwen2.5 7B were detected successfully.
+- Frontend production build succeeded.
+- Ollama and Qwen2.5 7B were detected.
+
+## Day 5 — 4 December 2026
+
+### Added
+
+- Multilingual reply evaluation covering 20 scenarios.
+- Language-specific reply validation.
+- Automatic regeneration of invalid drafts.
+- Category-specific reply guidance.
+- Multilingual fallback reply templates.
+- AI and template draft source indicators.
+- Full 600-ticket database seeding.
+- Dataset validation before seeding.
+- Batched sample insertion.
+- Sample distribution summaries.
+
+### Improved
+
+- Public and authenticated navigation.
+- Role-specific navigation links.
+- Reply tone, formatting and language consistency.
+- Safety instructions for security-related replies.
+- Handling of incomplete and invalid model responses.
+- Reply availability when Ollama is unavailable.
+- Installation summary and sample dataset loading.
+- Separation of pre-labelled sample tickets from live routing accuracy calculations.
+
+### Reply Evaluation Results
+
+- 20 multilingual scenarios evaluated.
+- Final evaluation generated 19 LLM drafts and one fallback template.
+- All 20 scenarios produced an available draft.
+- LLM draft generation rate: 95%.
+- Draft availability rate: 100%.
+- Simulated model outage produced fallback drafts for all five tested Banglish scenarios.
+
+Reply evaluation was AI-assisted. Native-speaker review was not completed within the assessment timeframe.
+
+### Clean-Directory Installation
+
+- Created a fresh project copy without environment files, installed dependencies or an existing database.
+- Ran all 12 setup steps successfully.
+- Generated fresh credentials.
+- Applied database migrations.
+- Created six queues, two staff accounts and five routing rules.
+- Passed all 45 automated tests.
+- Completed the frontend production build.
+- Verified Ollama connectivity.
+- Installation completed in approximately 1.31 minutes.
+
+This test used the earlier ten-ticket seed version on the development laptop with prerequisites already installed.
+
+### Dataset Seeding Results
+
+- Validated all 600 labelled tickets.
+- Successfully inserted all 600 tickets.
+- Loaded 120 tickets for each language form.
+- Loaded 120 tickets for each category.
+- Performed zero LLM calls during seeding.
+- Repeated seeding skipped all 600 existing records.
+- No duplicate sample tickets were created.
+
+### Final Functional Verification
+
+The following workflows were verified during development and final manual testing:
+
+- Customer ticket submission.
+- Automatic classification and routing.
+- Critical security incident handling.
+- Administrator and agent authentication.
+- Role-based restrictions.
+- Agent workspace and queue filtering.
+- Editable AI-generated replies.
+- Internal notes and ticket status updates.
+- Manual rerouting and correction history.
+- Routing accuracy reporting.
+- JSON ticket import.
+- Editable routing rules.
+- Sample dataset loading.
+
+### Documentation
+
+- Updated README for the initial release.
+- Consolidated the complete development history.
+- Prepared a classification accuracy report.
+- Prepared a multilingual reply validation report.
+- Documented installation requirements and known limitations.
 
 ### Known Limitations
-- The dataset is synthetic and requires further linguistic validation.
-- Language refinement was developed using the existing evaluation dataset.
-- Fresh evaluation contains only 20 samples.
-- AI-generated replies require human review.
-- AI confidence scores are not statistically calibrated.
+
+- Native-speaker linguistic validation remains incomplete.
+- The synthetic dataset is not an independent real-world benchmark.
 - Urgency classification requires further improvement.
-- Clean-machine installation testing is pending.
-- Backend dependency audit reported six vulnerabilities, including four high-severity findings remaining in the production dependency audit.
-- Prisma 6.19.3 is retained to avoid an untested major-version migration before submission.
-- The application is intended for local demonstration and is not production-ready.
-
-### Next
-- Validate 20 AI-generated replies with a Hindi or Bangla speaker.
-- Fix language quality issues identified during validation.
-- Test installation in a clean environment.
-- Verify installation and troubleshooting documentation.
-- Perform final end-to-end application testing.
-- Prepare a versioned release ZIP.
-- Record a 5–8 minute demonstration video.
-- Upload final deliverables to Google Drive.
-
----
+- Model confidence scores are not statistically calibrated.
+- AI-generated replies require agent review.
+- Routing accuracy is estimated from recorded corrections.
+- Initial model download and local inference depend on network speed and hardware.
+- Separate clean-machine installation has not been independently verified.
+- Final release ZIP installation testing remains to be recorded.
+- Backend dependency audit findings remain unresolved.
+- The application is not intended for production deployment without further security and reliability testing.

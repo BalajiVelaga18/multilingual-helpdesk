@@ -192,6 +192,7 @@ async function checkOllama() {
 
   } catch (error) {
     console.warn("Ollama is not reachable.");
+
     console.warn(
       "Start Ollama and run setup again to verify."
     );
@@ -205,53 +206,90 @@ async function main() {
 
   const startedAt = Date.now();
 
+  // Step 1: Verify Node.js prerequisites.
   step("1. Checking prerequisites");
   checkNodeVersion();
 
+  // Step 2: Generate environment files and credentials.
   step("2. Creating environment files");
   createBackendEnv();
   createFrontendEnv();
 
+  // Step 3: Install backend dependencies.
   step("3. Installing backend dependencies");
   installDependencies(BACKEND);
 
+  // Step 4: Install frontend dependencies.
   step("4. Installing frontend dependencies");
   installDependencies(FRONTEND);
 
+  // Step 5: Generate Prisma client.
   step("5. Generating Prisma client");
-  run("npx", ["prisma", "generate"], BACKEND);
 
+  run(
+    "npx",
+    ["prisma", "generate"],
+    BACKEND
+  );
+
+  // Step 6: Create or migrate the database.
   step("6. Applying database migrations");
+
   run(
     "npx",
     ["prisma", "migrate", "deploy"],
     BACKEND
   );
 
+  // Step 7: Create queues and staff accounts.
   step("7. Creating queues and users");
-  run("npm", ["run", "seed"], BACKEND);
 
+  run(
+    "npm",
+    ["run", "seed"],
+    BACKEND
+  );
+
+  // Step 8: Create default routing rules.
   step("8. Creating default routing rules");
+
   run(
     "node",
     ["prisma/seedRules.js"],
     BACKEND
   );
 
-  step("9. Creating sample tickets");
+  // Step 9: Load all 600 pre-labelled sample tickets.
+  // No LLM inference is required during sample seeding.
+  step("9. Loading 600 labelled sample tickets");
+
   run(
     "node",
     ["prisma/seedSamples.js"],
     BACKEND
   );
 
+  // Step 10: Run automated regression tests.
   step("10. Running automated tests");
-  run("npm", ["test"], BACKEND);
 
+  run(
+    "npm",
+    ["test"],
+    BACKEND
+  );
+
+  // Step 11: Verify the frontend production build.
   step("11. Checking frontend build");
-  run("npm", ["run", "build"], FRONTEND);
 
+  run(
+    "npm",
+    ["run", "build"],
+    FRONTEND
+  );
+
+  // Step 12: Verify Ollama and the configured model.
   step("12. Checking Ollama");
+
   const aiReady = await checkOllama();
 
   const minutes = (
@@ -268,6 +306,11 @@ async function main() {
     `AI status: ${aiReady ? "Ready" : "Action required"}`
   );
 
+  console.log("\nSample dataset:");
+  console.log("600 labelled sample tickets loaded.");
+  console.log("English, Hindi, Bangla, Hinglish and Banglish.");
+  console.log("No LLM calls required for sample seeding.");
+
   console.log("\nLogin credentials:");
   console.log("See backend/.env");
 
@@ -283,7 +326,7 @@ async function main() {
 
   if (!aiReady) {
     console.warn(
-      "\nAI classification and replies require Ollama."
+      "\nAI classification and replies require Ollama for model-generated results."
     );
 
     process.exitCode = 1;

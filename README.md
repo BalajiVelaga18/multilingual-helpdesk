@@ -1,16 +1,16 @@
 
 # Multilingual AI Helpdesk
 
-A customer support application that understands tickets in English, Hindi and Bangla, including Hinglish and Banglish. It automatically identifies the language, category and urgency of a ticket and routes it to the appropriate support queue.
+A multilingual customer support application that accepts tickets in English, Hindi and Bangla, including romanised Hinglish and Banglish.
 
-The project aims to reduce manual ticket classification, improve customer support response times and ensure that urgent issues reach the right support team.
+The application automatically detects language and script, classifies category and urgency, routes tickets to support queues and generates editable replies in the customer's language.
 
 ## Tech Stack
 
-- Frontend: React, Vite, Tailwind CSS
-- Backend: Node.js, Express.js
+- Frontend: React, Vite and Tailwind CSS
+- Backend: Node.js and Express.js
 - Database: SQLite with Prisma ORM
-- AI: Ollama with Qwen2.5 7B
+- AI Model: Qwen2.5 7B through Ollama
 - Authentication: JWT and bcrypt
 - Testing: Node.js built-in test runner
 
@@ -18,52 +18,55 @@ The project aims to reduce manual ticket classification, improve customer suppor
 
 ### Customer Portal
 
-- Customer ticket submission with a unique ticket number.
+- Public ticket submission.
+- Unique ticket numbers.
 - Automatic language and script detection.
-- AI-based category and urgency classification.
-- Automatic ticket routing based on classification and confidence.
+- Category and urgency classification with confidence scores.
+- Automatic queue assignment.
 
 ### Agent Workspace
 
-- Agent dashboard with queue filtering.
-- Ticket conversation history.
-- AI-generated replies in the customer's language and script.
-- Editable AI drafts before sending.
-- Internal notes for support agents.
+- Ticket dashboard and queue filtering.
+- Customer conversation history.
+- AI-generated replies in the customer's language.
+- Editable drafts before sending.
+- Template-based reply fallback.
+- Internal notes.
 - Ticket status management.
-- SLA countdown and first-response tracking.
-- Manual classification corrections and ticket rerouting.
-- Audit logs and correction history.
+- First-response SLA tracking.
+- Manual classification corrections and rerouting.
+- Ticket activity and audit history.
 
 ### Administration
 
-- Secure admin and agent login.
+- Administrator and support agent accounts.
 - Role-based access control.
 - Editable routing rules.
 - Email-style JSON ticket import.
-- Reports on ticket volume, language, category and queue.
-- Routing accuracy estimates based on recorded corrections.
-- Average response and resolution times.
-- SLA compliance reports.
+- Language, category and queue distribution reports.
+- Correction-based routing accuracy estimates.
+- Response time and resolution time reports.
+- SLA compliance tracking.
 
-### Security and Setup
+### Security and Reliability
 
 - Password hashing using bcrypt.
-- JWT-based authentication.
-- Input validation and API rate limiting.
-- Security headers using Helmet.
-- Centralized application settings.
-- One-command installation.
-- Sample tickets and default user accounts.
-- Automated tests for language detection, routing and SLA tracking.
+- JWT authentication.
+- Protected API endpoints.
+- Input validation and rate limiting.
+- Helmet security headers.
+- Environment-based configuration.
+- 45 automated tests.
+- One-command application setup.
+- 600 pre-labelled synthetic sample tickets.
 
 ## How It Works
 
-When a customer submits a ticket, the backend sends the subject and message to the local AI model for classification.
+When a customer submits a ticket, the backend sends the subject and message to the configured Ollama model for classification.
 
-The script is detected separately using Unicode character ranges. An additional language refinement step helps identify Hinglish messages that the model incorrectly classifies as English.
+Unicode-based script detection and Roman Hindi language refinement improve multilingual classification.
 
-Based on the classification results, the routing engine assigns the ticket to one of six support queues.
+The routing engine uses the classification results, confidence threshold and active routing rules to assign a support queue.
 
 | Queue | Purpose |
 |---|---|
@@ -74,11 +77,11 @@ Based on the classification results, the routing engine assigns the ticket to on
 | Other | General customer enquiries |
 | Triage | Tickets requiring manual review |
 
-Tickets with confidence below 0.75 are sent to Triage by default. Critical security incidents are routed directly to the Security queue regardless of confidence.
+Tickets below the default confidence threshold of 0.75 are routed to Triage.
 
-Agents can review tickets, correct classification errors, change queues, add internal notes and generate AI-assisted replies.
+Recognised critical security incidents bypass the normal confidence threshold and are routed directly to Security.
 
-Corrections are stored as feedback for future improvements. Important ticket actions are recorded in the audit history.
+Agents can review classification results, correct mistakes and generate replies. Corrections are stored as feedback, and important ticket actions are recorded in the audit history.
 
 ## Installation
 
@@ -87,32 +90,57 @@ Corrections are stored as feedback for future improvements. Important ticket act
 - Node.js 22.12+ in the Node 22 series, or Node.js 24 LTS
 - npm
 - Ollama
-- Git, if cloning the repository
-- Sufficient memory and disk space to run Qwen2.5 7B
+- Sufficient RAM and disk space to run Qwen2.5 7B
+- Internet access for initial dependency and model downloads
 
 The application was developed and tested on Windows with 24 GB RAM.
 
-### 1. Download the AI Model
+Node.js: https://nodejs.org/
 
-Install Ollama from https://ollama.com.
+Ollama: https://ollama.com/download
 
-Download the required model:
+### Step 1: Extract the Release
+
+Extract the release ZIP into a directory of your choice.
+
+Open a terminal in the extracted project directory containing setup.js.
+
+### Step 2: Check Prerequisites
+
+Run:
+
+```bash
+node --version
+npm --version
+ollama --version
+ollama list
+```
+
+If Node.js or Ollama is unavailable, install it using the links above.
+
+### Step 3: Download the AI Model
+
+If Qwen2.5 7B is not already installed, run:
 
 ```bash
 ollama pull qwen2.5:7b
 ```
 
-Make sure Ollama is running before continuing.
+The model requires a one-time download of approximately 4.7 GB. Download time depends on internet speed.
 
-If necessary, start Ollama using:
+If Ollama is not running, start the application or run:
 
 ```bash
 ollama serve
 ```
 
-### 2. Run the Setup Script
+Skip the model download if the required model is already available.
 
-Open a terminal in the project root and run:
+No paid AI API key is required.
+
+### Step 4: Run Application Setup
+
+From the project root:
 
 ```bash
 node setup.js
@@ -120,26 +148,30 @@ node setup.js
 
 The setup script automatically:
 
-- Checks the Node.js version.
-- Creates environment files if they do not exist.
-- Generates secure login passwords and a JWT secret.
-- Installs backend and frontend dependencies.
-- Generates the Prisma client.
-- Applies database migrations.
-- Creates default queues and user accounts.
-- Creates default routing rules.
-- Seeds 10 multilingual demonstration tickets.
-- Runs automated tests.
-- Builds the frontend.
-- Checks Ollama and model availability.
+1. Checks the Node.js version.
+2. Creates environment configuration files.
+3. Installs backend dependencies.
+4. Installs frontend dependencies.
+5. Generates the Prisma client.
+6. Applies database migrations.
+7. Creates support queues and staff accounts.
+8. Creates default routing rules.
+9. Loads all 600 labelled sample tickets.
+10. Runs automated tests.
+11. Builds the frontend.
+12. Checks Ollama and model availability.
 
-Existing environment files, user accounts and default routing rules are preserved.
+Existing environment files, accounts and routing rules are preserved.
 
-The setup script completed in approximately 2 minutes on the development laptop with Ollama and the model already installed.
+Sample tickets are not duplicated when setup is run again.
 
-Clean-machine installation testing is pending.
+The initial clean-directory installation completed in approximately 1.31 minutes on the development laptop with Node.js, Ollama and the model already installed.
 
-### 3. Start the Backend
+That installation used the earlier ten-ticket seed version. The updated 600-ticket seeding script has subsequently been tested successfully.
+
+The installation time does not include prerequisite installation or model downloads. Installation on a separate clean machine has not been independently verified.
+
+### Step 5: Start the Backend
 
 From the project root:
 
@@ -148,13 +180,13 @@ cd backend
 npm run dev
 ```
 
-The backend runs at:
+Backend URL:
 
 http://localhost:5000
 
-### 4. Start the Frontend
+### Step 6: Start the Frontend
 
-Open another terminal from the project root:
+Open a second terminal from the project root:
 
 ```bash
 cd frontend
@@ -165,44 +197,70 @@ Open:
 
 http://localhost:5173
 
+Keep both terminals running while using the application.
+
 ## Login Credentials
 
-The setup script creates two default accounts.
+Setup creates two default staff accounts.
 
 | Role | Default Email |
 |---|---|
 | Administrator | admin@example.com |
 | Support Agent | agent@example.com |
 
-The generated passwords are available in:
+Passwords are generated during setup and stored in:
 
 ```text
 backend/.env
 ```
 
-Use `ADMIN_PASSWORD` for the administrator account and `AGENT_PASSWORD` for the support agent account on a fresh installation.
+Use ADMIN_PASSWORD for the administrator and AGENT_PASSWORD for the support agent.
 
 Existing accounts retain their previous passwords when setup is run again.
 
-Do not commit or publicly share the `.env` file.
+Do not commit or publicly share the generated .env file.
 
 ## Application URLs
 
 | Page | URL | Access |
 |---|---|---|
 | Customer portal | http://localhost:5173 | Public |
-| Login | http://localhost:5173/login | Public |
-| Agent dashboard | http://localhost:5173/agent | Admin and Agent |
+| Staff login | http://localhost:5173/login | Public |
+| Agent workspace | http://localhost:5173/agent | Admin and Agent |
 | Routing rules | http://localhost:5173/admin/routing-rules | Admin |
 | Import tickets | http://localhost:5173/admin/import | Admin |
 | Reports | http://localhost:5173/reports | Admin |
-| API health check | http://localhost:5000/api/health | Public |
+| API health | http://localhost:5000/api/health | Public |
+
+Authenticated staff are directed to the agent workspace when accessing public portal routes. Log out to submit a ticket as a customer.
+
+## Quick Reviewer Walkthrough
+
+1. Complete the installation and start both servers.
+2. Open the customer portal.
+3. Submit a ticket with the following message:
+
+   Mera account hack ho gaya hai. Please help me.
+
+4. Verify that a unique ticket number is returned.
+5. Log in as an administrator.
+6. Locate the newly submitted ticket.
+7. Verify that its category is Security Incident, urgency is Critical and queue is Security.
+8. Open the ticket and generate an AI reply.
+9. Review, edit and send the reply.
+10. Add an internal note and update the ticket status.
+11. Test the correction feature on a live ticket by changing its queue and providing a reason.
+12. Check the correction in the ticket activity history and reports.
+13. Test JSON ticket import and editable routing rules.
+14. Log in as a support agent and verify that administrator-only pages are restricted.
+
+The included sample tickets can also be used to explore the workspace without waiting for AI classification.
 
 ## Configuration
 
-The backend configuration is stored in `backend/.env`.
+Backend configuration is stored in backend/.env.
 
-An example configuration is available in `backend/.env.example`.
+A configuration template is available at backend/.env.example.
 
 | Variable | Purpose | Default |
 |---|---|---|
@@ -210,53 +268,63 @@ An example configuration is available in `backend/.env.example`.
 | PORT | Backend port | 5000 |
 | FRONTEND_URL | Allowed frontend origin | http://localhost:5173 |
 | OLLAMA_URL | Ollama API endpoint | http://localhost:11434 |
-| OLLAMA_MODEL | Local AI model | qwen2.5:7b |
+| OLLAMA_MODEL | AI model | qwen2.5:7b |
 | OLLAMA_TIMEOUT_MS | AI request timeout | 120000 |
-| ROUTING_MIN_CONFIDENCE | Minimum routing confidence | 0.75 |
-| JWT_SECRET | Authentication signing secret | Generated |
-| JWT_EXPIRES_IN | Token expiration time | 8h |
+| ROUTING_MIN_CONFIDENCE | Global routing threshold | 0.75 |
+| JWT_SECRET | Token signing secret | Generated |
+| JWT_EXPIRES_IN | Token lifetime | 8h |
 | ADMIN_EMAIL | Administrator email | admin@example.com |
 | ADMIN_PASSWORD | Administrator password | Generated |
 | AGENT_EMAIL | Support agent email | agent@example.com |
 | AGENT_PASSWORD | Support agent password | Generated |
 
-The centralized application settings are available in:
+Centralized application settings:
 
 ```text
 backend/src/config/settings.js
 ```
 
-The frontend API endpoint can be configured using `VITE_API_URL` in `frontend/.env`.
+The frontend API endpoint is configured through VITE_API_URL in frontend/.env.
 
-Restart the relevant server after changing its configuration.
+Restart the relevant server after changing configuration.
+
+Changing the AI model may affect classification accuracy and reply quality. The reported evaluation results apply to Qwen2.5 7B.
 
 ## Using the Application
 
 ### Submit a Ticket
 
 1. Open the customer portal.
-2. Enter your name, email, subject and message.
+2. Enter the customer name, email, subject and message.
 3. Submit the ticket in a supported language.
-4. The application classifies and routes the ticket automatically.
-5. A unique ticket number is returned.
+4. Wait for classification and routing.
+5. Save the returned ticket number.
 
 ### Manage Tickets
 
 1. Log in as an administrator or support agent.
-2. Open the agent dashboard.
+2. Open the agent workspace.
 3. Filter tickets by queue.
-4. Open a ticket to view its conversation and classification details.
-5. Correct the classification or assigned queue if necessary.
-6. Generate an AI reply or write a manual response.
+4. Open a ticket to view its conversation and classification.
+5. Correct classification or routing errors if necessary.
+6. Generate an AI draft or write a manual reply.
 7. Review and edit the response before sending.
-8. Add internal notes when needed.
+8. Add internal notes when required.
 9. Update the ticket status.
+
+### Correct and Reroute Tickets
+
+Use the correction option to update language, script, category, urgency or assigned queue.
+
+A correction reason is required.
+
+Changes are recorded in the correction records and ticket activity history.
+
+Queue changes on live classified tickets contribute to the routing accuracy estimate.
 
 ### Manage Routing Rules
 
-Log in as an administrator and open the Routing Rules page.
-
-Rules can be configured using:
+Administrators can edit routing rules using:
 
 - Category
 - Language
@@ -268,11 +336,11 @@ Rules can be configured using:
 
 Higher-priority matching rules are evaluated first.
 
-The global minimum confidence threshold and critical security override take precedence over normal routing rules.
+The critical security override and global confidence threshold take precedence over normal routing rules.
 
 ### Import Tickets
 
-Administrators can import email-style tickets using a JSON file.
+Administrators can import email-style JSON files.
 
 Example:
 
@@ -295,13 +363,15 @@ Example:
 
 Each import supports up to 10 tickets.
 
-Imported tickets go through the same classification and routing process as manually submitted tickets.
+Imported tickets use the same classification and routing pipeline as public ticket submissions.
 
-The import page displays successful and failed records separately. Importing the same file again may create duplicate tickets.
+Successful and failed records are displayed separately.
+
+Importing the same file again may create duplicate tickets.
 
 ## SLA Tracking
 
-The application assigns a first-response deadline based on ticket urgency.
+The application assigns first-response deadlines based on urgency.
 
 | Urgency | First Response Deadline |
 |---|---|
@@ -310,45 +380,55 @@ The application assigns a first-response deadline based on ticket urgency.
 | Medium | 4 hours |
 | Low | 24 hours |
 
-The SLA timer displays whether the first response is pending, met or breached.
+The SLA timer indicates whether the first response is pending, met or breached.
 
-The first agent reply determines whether the response deadline was met. Internal notes do not count as customer responses.
+Internal notes do not count as customer responses.
 
-The original SLA deadline is preserved when an agent corrects the ticket urgency.
+The original SLA deadline is preserved when an agent corrects ticket urgency.
 
 ## AI Reply Generation
 
-The application uses the local Ollama model to generate customer support replies.
+The application generates customer support drafts using the detected language, script, category and recent conversation history.
 
-Replies are generated in the customer's detected language and script, including Hinglish and Banglish.
+Internal notes are excluded from the model context.
 
-The generated response is displayed as an editable draft. Agents must review it before sending.
+Generated replies are checked using basic language, script, formatting and safety validation rules.
 
-Internal notes are excluded from the AI conversation context.
+If a draft fails validation, the application attempts regeneration. If the model is unavailable or valid generation fails, a predefined multilingual template can be used.
 
-AI-generated replies may contain language or factual errors and should not be sent without review.
+The interface indicates whether the draft came from the AI model or a fallback template.
+
+Agents can edit both types of drafts before sending.
+
+Generated replies are not automatically sent. Human review is required because automated validation cannot guarantee linguistic or factual correctness.
+
+See REPLY_VALIDATION.md for evaluation results and limitations.
 
 ## Reports
 
 The administrator reports page displays:
 
-- Total tickets and ticket status counts.
-- Ticket volume by language.
-- Ticket volume by category.
-- Ticket distribution across queues.
-- Routing correction statistics.
+- Ticket volume and status counts.
+- Language and category distributions.
+- Queue distribution.
+- Routing corrections.
 - Estimated routing accuracy.
 - Average first-response time.
 - Average resolution time.
 - SLA compliance.
 
-Routing accuracy is estimated using recorded queue corrections. Tickets that have not been corrected are treated as unchanged, which does not guarantee that their original routing was correct.
+Routing accuracy is estimated using recorded queue corrections:
 
-Pre-labelled demonstration tickets are excluded from the AI routing accuracy estimate.
+Routing accuracy estimate =
+(Unchanged live classified tickets / Total live classified tickets) × 100
+
+An unchanged ticket is not necessarily a correctly routed ticket. This metric is an operational estimate rather than independently verified accuracy.
+
+Pre-labelled sample tickets are excluded from the AI routing accuracy calculation.
 
 ## Dataset
 
-The dataset contains 600 synthetic customer support tickets with labels for language, script, category and urgency.
+The included dataset contains 600 synthetic customer support tickets.
 
 | Language Form | Tickets |
 |---|---:|
@@ -359,85 +439,62 @@ The dataset contains 600 synthetic customer support tickets with labels for lang
 | Banglish | 120 |
 | Total | 600 |
 
-The dataset is available in:
+Category distribution:
+
+| Category | Tickets |
+|---|---:|
+| Billing | 120 |
+| Technical | 120 |
+| Security Incident | 120 |
+| Account | 120 |
+| Other | 120 |
+
+Dataset location:
 
 ```text
 data/synthetic_tickets.json
 ```
 
+Each ticket contains language, script, category and urgency labels.
+
+Setup loads all 600 tickets into the database using their existing labels and category-to-queue mappings.
+
+No LLM calls are performed during sample seeding.
+
+Sample tickets use the SAMPLE- prefix and have null model confidence because their labels were not generated during installation.
+
+Repeated seeding does not create duplicates.
+
 ## Classification Evaluation
 
-The classification model was evaluated using the complete synthetic dataset of 600 tickets.
+The model was evaluated using all 600 synthetic tickets.
 
-### Baseline and Improved Prompt Results
-
-| Metric | Baseline | Improved Prompt |
-|---|---:|---:|
-| Language | 99.50% | 96.17% |
-| Script | 100% | 100% |
-| Category | 81.00% | 92.00% |
-| Urgency | 51.67% | 73.33% |
-
-The improved prompt increased category and urgency accuracy but reduced Hinglish language detection accuracy.
-
-An additional Roman Hindi language refinement step was introduced to address this issue.
-
-### Per-Language Evaluation
-
-| Language | Language Before Refinement | Language After Refinement | Script | Category | Urgency |
-|---|---:|---:|---:|---:|---:|
-| English | 100% | 100% | 100% | 95.00% | 75.00% |
-| Hindi | 100% | 100% | 100% | 90.00% | 80.00% |
-| Bangla | 100% | 100% | 100% | 92.50% | 73.33% |
-| Hinglish | 80.83% | 100% | 100% | 95.00% | 75.00% |
-| Banglish | 100% | 100% | 100% | 87.50% | 63.33% |
-| Overall | 96.17% | 100% | 100% | 92.00% | 73.33% |
-
-The language refinement was evaluated offline using the saved predictions from the 600-ticket dataset. The model was not rerun on the complete dataset after adding this refinement.
-
-The refinement only changes the language label. Script, category and urgency results are retained from the improved prompt evaluation.
-
-### Fresh Multilingual Evaluation
-
-An additional 20 newly written tickets were tested through the updated classification pipeline.
-
-| Language | Samples | Language | Script | Category |
+| Language Form | Language Before Refinement | Language After Refinement | Category | Urgency |
 |---|---:|---:|---:|---:|
-| English | 4 | 100% | 100% | 100% |
-| Hindi | 4 | 100% | 100% | 100% |
-| Bangla | 4 | 100% | 100% | 100% |
-| Hinglish | 4 | 100% | 100% | 100% |
-| Banglish | 4 | 100% | 100% | 100% |
-| Overall | 20 | 100% | 100% | 100% |
+| English | 100% | 100% | 95.00% | 75.00% |
+| Hindi | 100% | 100% | 90.00% | 80.00% |
+| Bangla | 100% | 100% | 92.50% | 73.33% |
+| Hinglish | 80.83% | 100% | 95.00% | 75.00% |
+| Banglish | 100% | 100% | 87.50% | 63.33% |
+| Overall | 96.17% | 100% | 92.00% | 73.33% |
 
-All 20 fresh tickets were classified correctly for language, script and category.
+Script detection achieved 100% on the evaluated dataset.
 
-Urgency was not measured in this evaluation.
+The 100% refined language result was obtained by applying the language refinement logic to saved model predictions. It was not a new full-model evaluation.
 
-These results are limited to the test samples and do not guarantee the same accuracy on real customer tickets.
+An additional 20 newly written tickets achieved 100% language, script and category accuracy. Urgency was not measured in that evaluation.
 
-### Evaluation Files
+These results are based on synthetic development and test samples and do not guarantee equivalent performance on real customer data.
 
-```text
-data/
-  synthetic_tickets.json
-  evaluation_baseline.json
-  evaluation_results.json
-  evaluation_sample.json
-  language_refinement_results.json
-  fresh_evaluation_results.json
-```
+See ACCURACY_REPORT.md for the complete evaluation methodology.
 
 ## Automated Testing
 
-Run the automated tests from the backend directory:
+From the backend directory:
 
 ```bash
-cd backend
 npm test
 ```
-
-### Test Results
 
 | Test Group | Passed | Failed |
 |---|---:|---:|
@@ -447,43 +504,80 @@ npm test
 | SLA tracking | 11 | 0 |
 | Total | 45 | 0 |
 
-All 45 automated tests passed.
+All 45 automated tests passed during development.
 
-The routing unit tests use a simulated database to test routing behaviour without modifying the actual database.
+Routing unit tests use a simulated database without modifying actual ticket records.
 
-### Additional Testing Commands
+### Additional Evaluation Commands
 
-Test classification using sample tickets:
+Run these commands from the backend directory.
 
-```bash
-node src/utils/testClassification.js
-```
-
-Test routing against the configured database:
-
-```bash
-node src/utils/testRouting.js
-```
-
-Evaluate classification on the complete dataset:
+Full classification evaluation:
 
 ```bash
 node src/utils/evaluateClassification.js
 ```
 
-Evaluate language refinement using saved predictions:
+Offline language refinement evaluation:
 
 ```bash
 node src/utils/evaluateLanguage.js
 ```
 
-Run the fresh multilingual evaluation:
+Fresh multilingual evaluation:
 
 ```bash
 node src/utils/evaluateFresh.js
 ```
 
-Running the complete evaluation may take approximately 20 to 25 minutes, depending on system hardware.
+Multilingual reply evaluation:
+
+```bash
+node src/utils/evaluateReplies.js
+```
+
+The complete classification evaluation may take approximately 20 to 25 minutes or longer depending on hardware.
+
+Evaluation scripts are optional and are not required for normal application setup. Rerunning them may overwrite existing evaluation output files.
+
+## Database Inspection
+
+The application uses SQLite and does not require a separate database server.
+
+With the default configuration, the database is created at:
+
+```text
+backend/prisma/helpdesk.db
+```
+
+To inspect the database, run:
+
+```bash
+cd backend
+npm run studio
+```
+
+Alternatively:
+
+```bash
+npx prisma studio
+```
+
+Open:
+
+http://localhost:5555
+
+Prisma Studio provides access to:
+
+- User
+- Queue
+- Ticket
+- Message
+- RoutingRule
+- Correction
+- AuditLog
+
+Prisma Studio is an optional development tool. It permits direct database modification and should not be exposed publicly.
 
 ## Project Structure
 
@@ -512,143 +606,191 @@ multilingual-helpdesk/
     .env.example
     package.json
   data/
+    synthetic_tickets.json
+    evaluation files
   setup.js
   README.md
   CHANGELOG.md
+  ACCURACY_REPORT.md
+  REPLY_VALIDATION.md
   .gitignore
 ```
 
 ## Security
 
-The application includes:
+The application implements:
 
 - JWT authentication.
-- Password hashing using bcrypt.
-- Admin and agent role-based authorization.
-- Protected backend endpoints.
+- bcrypt password hashing.
+- Administrator and agent authorization.
 - Input validation.
 - API and login rate limiting.
 - Helmet security headers.
 - Configurable CORS origin.
 - Environment-based secrets.
-- Audit logs for important ticket actions.
+- Audit history for important ticket actions.
 
 ### Dependency Audit
 
-The frontend dependency audit reported zero known vulnerabilities.
+The frontend dependency audit reported zero known vulnerabilities during development.
 
-The backend dependency audit reported six vulnerabilities, including four high-severity findings that remained in the production dependency audit.
+The backend audit reported six vulnerabilities, including four high-severity findings remaining in the production dependency audit.
 
-The findings are associated with Prisma and Nodemon dependency trees, including `deepmerge-ts`, `effect` and `minimatch`.
+The findings are associated with Prisma and Nodemon dependency trees, including deepmerge-ts, effect and minimatch.
 
-Prisma is retained at version 6.19.3 to avoid introducing an untested major-version migration before submission.
+Prisma 6.19.3 was retained to avoid introducing an untested major-version migration before submission.
 
-These vulnerabilities remain unresolved, and their exploitability within this application has not been established. Dependency upgrades and further security testing are required before production deployment.
+These findings remain unresolved. Their exploitability within this application has not been established.
+
+Further dependency upgrades and security testing are required before production deployment.
 
 ## Troubleshooting
 
+### Node.js Version Is Unsupported
+
+Install Node.js 22.12+ in the Node 22 series or Node.js 24 LTS.
+
+Restart the terminal after installation.
+
 ### Ollama Is Not Running
 
-Check whether Ollama is running:
+Check the installed models:
 
 ```bash
 ollama list
 ```
 
-If the model is missing:
+Start Ollama if necessary:
+
+```bash
+ollama serve
+```
+
+Download the required model if it is missing:
 
 ```bash
 ollama pull qwen2.5:7b
 ```
 
-If necessary, start the Ollama service.
+### Setup Reports AI Action Required
 
-### Prisma File Permission Error on Windows
+The database and application dependencies may already be installed, but Ollama or the configured model is unavailable.
 
-If installation fails with an EPERM error involving the Prisma query engine, stop the backend server and Prisma Studio before running setup again.
+Start Ollama, install the model and rerun setup.
 
-If the issue persists, restart the computer and rerun setup before starting any development servers.
+### Prisma Permission Error on Windows
+
+Stop the backend server and Prisma Studio before rerunning setup.
+
+If the EPERM error persists, restart the computer and run setup before starting development servers.
 
 ### Database Initialization Fails
 
-Check the database URL in `backend/.env`.
+Check DATABASE_URL in backend/.env.
 
-Run the following commands from the backend directory:
+From the backend directory:
 
 ```bash
 npx prisma generate
 npx prisma migrate deploy
 ```
 
+### Sample Tickets Are Missing
+
+From the backend directory:
+
+```bash
+node prisma/seedSamples.js
+```
+
+The script validates the dataset and skips existing sample tickets.
+
 ### Login Fails
 
-Check the configured email and password.
+Check the generated credentials in backend/.env.
 
-On a fresh installation, credentials are generated in `backend/.env`.
-
-Existing account passwords are preserved when setup is rerun.
+Existing accounts retain their original passwords when setup is rerun.
 
 ### Classification Is Slow
 
-Local AI inference depends on available RAM, CPU and GPU resources.
+Local model performance depends on available RAM, CPU and GPU resources.
 
-Close unnecessary applications and check whether the configured model is running correctly.
+Close unnecessary applications and check whether Ollama is running correctly.
 
 ### Ticket Is Routed to Triage
 
-Check the classification confidence and active routing rules.
+Check classification confidence and active routing rules.
 
-Tickets below the global confidence threshold are routed to Triage unless the critical security override applies.
+Low-confidence tickets require manual review unless the critical security override applies.
+
+### Reply Uses a Template
+
+The AI model may be unavailable or the generated draft may have failed validation.
+
+The fallback template is editable and can be reviewed before sending.
 
 ### Frontend Cannot Connect to Backend
 
-Make sure both servers are running.
+Check that both servers are running.
 
-Check the frontend API URL and backend CORS configuration.
+Open the backend health endpoint:
+
+http://localhost:5000/api/health
+
+Verify the frontend API URL and backend CORS configuration.
+
+### Port Already in Use
+
+Stop other applications using the configured ports.
+
+If changing ports, update the corresponding backend and frontend environment configuration.
 
 ## Uninstallation
 
-1. Stop the backend and frontend servers.
-2. Back up any database records or configuration files you want to retain.
+1. Stop the backend, frontend and Prisma Studio.
+2. Back up database records or configuration files if required.
 3. Delete the project directory.
 
-To remove the downloaded AI model, run:
+To remove the downloaded AI model:
 
 ```bash
 ollama rm qwen2.5:7b
 ```
 
-Only remove the model if it is not required by other applications.
+Only remove the model if it is not used by other applications.
 
-Ollama itself can be uninstalled separately using the operating system's application settings.
+Ollama and Node.js can be uninstalled separately through the operating system if they are no longer required.
 
 ## Known Limitations
 
-- The dataset contains synthetic tickets rather than real customer support conversations.
-- The language refinement was developed using the existing evaluation dataset.
-- The fresh evaluation contains only 20 samples.
-- Linguistic validation by a Hindi or Bangla speaker is pending.
-- AI confidence scores are not statistically calibrated.
+- The dataset is synthetic and has not been independently validated by native speakers.
+- Classification prompts and language refinement were developed using the existing evaluation dataset.
+- The fresh classification evaluation contains only 20 samples.
 - Urgency classification requires further improvement.
-- AI-generated replies require human review.
-- Routing accuracy reports are estimates based on recorded corrections.
-- Real email server integration is not implemented.
-- Authentication tokens remain valid until expiration unless otherwise invalidated.
+- Model confidence scores are not statistically calibrated.
+- Reply evaluation was AI-assisted rather than native-speaker reviewed.
+- Automated reply validation cannot guarantee correct grammar, meaning or safety.
+- Routing accuracy is an estimate based on recorded corrections.
+- Recorded corrections do not automatically retrain the AI model.
+- Real email server integration is outside the project scope.
+- Replies are stored in the ticket conversation rather than delivered through an external email server.
+- Authentication tokens remain valid until expiration; server-side token revocation is not implemented.
 - Queue-level access restrictions are not implemented.
 - Some dependency vulnerabilities remain unresolved.
-- Clean-machine installation testing is pending.
+- Installation on a separate clean machine has not been independently verified.
+- Local inference performance depends on reviewer hardware.
 - The application is intended for local demonstration and is not production-ready.
 
-## Current Status
+## Documentation
 
-Day 1 to Day 4 development tasks have been implemented.
+- CHANGELOG.md — Development history.
+- ACCURACY_REPORT.md — Classification evaluation.
+- REPLY_VALIDATION.md — Multilingual reply evaluation.
 
-The application supports multilingual ticket classification, configurable routing, agent corrections, ticket conversations, AI-assisted replies, SLA tracking, reports, authentication, JSON imports and one-command installation.
+## Release
 
-All 45 automated tests passed. The fresh multilingual evaluation achieved 100% language, script and category accuracy on 20 test samples.
+Version: 1.0.0
 
-The remaining tasks include linguistic validation, clean-machine installation testing, final documentation verification, demonstration video recording and release packaging.
+Developed as part of the Cehpoint AI Engineering Intern practical assessment.
 
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) for daily development progress.
+Development period: 30 November to 4 December 2026.

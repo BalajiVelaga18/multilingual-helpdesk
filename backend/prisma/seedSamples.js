@@ -1,6 +1,9 @@
 
 require("dotenv").config();
 
+const fs = require("node:fs");
+const path = require("node:path");
+
 const { PrismaClient } = require("@prisma/client");
 
 const {
@@ -9,187 +12,349 @@ const {
 
 const prisma = new PrismaClient();
 
-const samples = [
-  {
-    id: "001",
-    subject: "Duplicate payment",
-    message: "My subscription payment was deducted twice.",
-    language: "en",
-    script: "Latin",
-    category: "billing",
-    urgency: "medium",
-    queue: "Billing",
-  },
-  {
-    id: "002",
-    subject: "Application crash",
-    message: "The application crashes whenever I upload a file.",
-    language: "en",
-    script: "Latin",
-    category: "technical",
-    urgency: "high",
-    queue: "Technical",
-  },
-  {
-    id: "003",
-    subject: "अकाउंट हैक",
-    message: "मेरा अकाउंट हैक हो गया है। कृपया मदद करें।",
-    language: "hi",
-    script: "Devanagari",
-    category: "security_incident",
-    urgency: "critical",
-    queue: "Security",
-  },
-  {
-    id: "004",
-    subject: "पासवर्ड रीसेट",
-    message: "मुझे अपना पासवर्ड रीसेट करना है।",
-    language: "hi",
-    script: "Devanagari",
-    category: "account",
-    urgency: "low",
-    queue: "Account",
-  },
-  {
-    id: "005",
-    subject: "রিফান্ড সমস্যা",
-    message: "আমি এখনও আমার রিফান্ড পাইনি।",
-    language: "bn",
-    script: "Bengali",
-    category: "billing",
-    urgency: "medium",
-    queue: "Billing",
-  },
-  {
-    id: "006",
-    subject: "সাপোর্টের সময়",
-    message: "আপনাদের সাপোর্ট কখন খোলা থাকে?",
-    language: "bn",
-    script: "Bengali",
-    category: "other",
-    urgency: "low",
-    queue: "Other",
-  },
-  {
-    id: "007",
-    subject: "Payment failed",
-    message: "Mera payment fail ho gaya lekin paise kat gaye.",
-    language: "hi",
-    script: "Latin",
-    category: "billing",
-    urgency: "medium",
-    queue: "Billing",
-  },
-  {
-    id: "008",
-    subject: "Dashboard error",
-    message: "Mera dashboard kaam nahi kar raha hai.",
-    language: "hi",
-    script: "Latin",
-    category: "technical",
-    urgency: "high",
-    queue: "Technical",
-  },
-  {
-    id: "009",
-    subject: "Account hacked",
-    message: "Amar account hack hoye geche.",
-    language: "bn",
-    script: "Latin",
-    category: "security_incident",
-    urgency: "critical",
-    queue: "Security",
-  },
-  {
-    id: "010",
-    subject: "Need help",
-    message: "Amar ekta problem ache, help chai.",
-    language: "bn",
-    script: "Latin",
-    category: "other",
-    urgency: "medium",
-    queue: "Triage",
-  },
+const DATASET_PATH = path.resolve(
+  __dirname,
+  "../../data/synthetic_tickets.json"
+);
+
+const CATEGORY_QUEUES = {
+  billing: "Billing",
+  technical: "Technical",
+  security_incident: "Security",
+  account: "Account",
+  other: "Other",
+};
+
+const LANGUAGES = ["en", "hi", "bn"];
+
+const SCRIPTS = [
+  "Latin",
+  "Devanagari",
+  "Bengali",
 ];
 
+const URGENCIES = [
+  "low",
+  "medium",
+  "high",
+  "critical",
+];
+
+function loadDataset() {
+  if (!fs.existsSync(DATASET_PATH)) {
+    throw new Error(
+      `Dataset not found: ${DATASET_PATH}`
+    );
+  }
+
+  const samples = JSON.parse(
+    fs.readFileSync(DATASET_PATH, "utf8")
+  );
+
+  if (!Array.isArray(samples)) {
+    throw new Error(
+      "Sample dataset must be a JSON array."
+    );
+  }
+
+  if (samples.length !== 600) {
+    throw new Error(
+      `Expected 600 sample tickets, found ${samples.length}.`
+    );
+  }
+
+  return samples;
+}
+
+function validateSample(sample, index) {
+  if (!sample || typeof sample !== "object") {
+    throw new Error(
+      `Invalid sample at row ${index + 1}.`
+    );
+  }
+
+  const requiredFields = [
+    "subject",
+    "message",
+    "language",
+    "script",
+    "category",
+    "urgency",
+  ];
+
+  for (const field of requiredFields) {
+    if (
+      typeof sample[field] !== "string" ||
+      !sample[field].trim()
+    ) {
+      throw new Error(
+        `Invalid ${field} at row ${index + 1}.`
+      );
+    }
+  }
+
+  if (!LANGUAGES.includes(sample.language)) {
+    throw new Error(
+      `Invalid language at row ${index + 1}.`
+    );
+  }
+
+  if (!SCRIPTS.includes(sample.script)) {
+    throw new Error(
+      `Invalid script at row ${index + 1}.`
+    );
+  }
+
+  if (
+    !Object.hasOwn(
+      CATEGORY_QUEUES,
+      sample.category
+    )
+  ) {
+    throw new Error(
+      `Invalid category at row ${index + 1}.`
+    );
+  }
+
+  if (!URGENCIES.includes(sample.urgency)) {
+    throw new Error(
+      `Invalid urgency at row ${index + 1}.`
+    );
+  }
+}
+
 async function main() {
+  console.log("Loading labelled sample dataset...");
+
+  const samples = loadDataset();
+
+  // Validate the complete dataset before writing.
+  samples.forEach(validateSample);
+
+  console.log(
+    `Validated ${samples.length} labelled tickets.`
+  );
+
+  // Load queues once instead of querying for every ticket.
+  const queues = await prisma.queue.findMany();
+
+  const queueMap = new Map(
+    queues.map((queue) => [
+      queue.name,
+      queue.id,
+    ])
+  );
+
+  for (const queueName of Object.values(
+    CATEGORY_QUEUES
+  )) {
+    if (!queueMap.has(queueName)) {
+      throw new Error(
+        `Required queue not found: ${queueName}`
+      );
+    }
+  }
+
+  // Load existing dataset ticket numbers.
+  const existingTickets = await prisma.ticket.findMany({
+    where: {
+      ticketNumber: {
+        startsWith: "SAMPLE-",
+      },
+    },
+
+    select: {
+      ticketNumber: true,
+    },
+  });
+
+  const existingNumbers = new Set(
+    existingTickets.map(
+      (ticket) => ticket.ticketNumber
+    )
+  );
+
   let created = 0;
   let skipped = 0;
 
-  for (const sample of samples) {
-    const ticketNumber = `DEMO-${sample.id}`;
+  const pendingTickets = [];
 
-    const existing = await prisma.ticket.findUnique({
-      where: { ticketNumber },
-    });
+  const createdAt = new Date();
 
-    if (existing) {
+  for (let index = 0; index < samples.length; index++) {
+    const sample = samples[index];
+
+    const sampleNumber = String(
+      index + 1
+    ).padStart(3, "0");
+
+    const ticketNumber =
+      `SAMPLE-${sampleNumber}`;
+
+    if (existingNumbers.has(ticketNumber)) {
       skipped++;
       continue;
     }
 
-    const queue = await prisma.queue.findUniqueOrThrow({
-      where: { name: sample.queue },
-    });
+    const queueName =
+      CATEGORY_QUEUES[sample.category];
 
-    const createdAt = new Date();
+    const queueId = queueMap.get(queueName);
 
-    await prisma.ticket.create({
-      data: {
-        ticketNumber,
+    pendingTickets.push({
+      ticketNumber,
 
-        customerName: `Demo Customer ${sample.id}`,
-        customerEmail: `demo${sample.id}@example.com`,
+      customerName:
+        `Sample Customer ${sampleNumber}`,
 
-        subject: sample.subject,
-        language: sample.language,
-        script: sample.script,
-        category: sample.category,
-        urgency: sample.urgency,
+      customerEmail:
+        `sample${sampleNumber}@example.com`,
 
-        // No model inference was performed.
-        confidence: null,
+      subject: sample.subject,
 
-        status: "OPEN",
-        source: "DEMO",
+      language: sample.language,
+      script: sample.script,
+      category: sample.category,
+      urgency: sample.urgency,
 
-        queueId: queue.id,
-        createdAt,
+      // Labels come from the dataset, not model inference.
+      confidence: null,
 
-        slaDueAt: calculateSlaDueAt(
-          sample.urgency,
-          createdAt
-        ),
+      status: "OPEN",
+      source: "DEMO",
 
-        messages: {
-          create: {
-            body: sample.message,
-            messageType: "CUSTOMER",
-          },
+      queueId,
+      createdAt,
+
+      slaDueAt: calculateSlaDueAt(
+        sample.urgency,
+        createdAt
+      ),
+
+      messages: {
+        create: {
+          body: sample.message,
+          messageType: "CUSTOMER",
+          createdAt,
         },
+      },
 
-        auditLogs: {
-          create: {
-            action: "SAMPLE_SEEDED",
-            details: JSON.stringify({
-              source: "DEMO",
-              queue: sample.queue,
-              description: "Pre-labelled demonstration ticket",
-            }),
-          },
+      auditLogs: {
+        create: {
+          action: "SAMPLE_SEEDED",
+
+          details: JSON.stringify({
+            source: "DEMO",
+
+            dataset:
+              "synthetic_tickets.json",
+
+            datasetId:
+              sample.id ?? sampleNumber,
+
+            languageForm:
+              sample.language_form ?? null,
+
+            scenarioGroup:
+              sample.scenario_group ?? null,
+
+            queue: queueName,
+
+            description:
+              "Pre-labelled synthetic sample ticket. No model inference performed.",
+          }),
+
+          createdAt,
         },
       },
     });
+  }
 
-    created++;
+  // Insert in batches to reduce database overhead.
+  const BATCH_SIZE = 50;
+
+  for (
+    let index = 0;
+    index < pendingTickets.length;
+    index += BATCH_SIZE
+  ) {
+    const batch = pendingTickets.slice(
+      index,
+      index + BATCH_SIZE
+    );
+
+    await prisma.$transaction(
+      batch.map((data) =>
+        prisma.ticket.create({ data })
+      )
+    );
+
+    created += batch.length;
 
     console.log(
-      `Created ${ticketNumber}: ${sample.queue}`
+      `Processed ${created + skipped}/${samples.length} sample tickets.`
     );
   }
 
-  console.log(`Sample tickets created: ${created}`);
-  console.log(`Existing samples skipped: ${skipped}`);
+  const languageSummary = {};
+
+  const categorySummary = {};
+
+  for (const sample of samples) {
+    const languageForm =
+      sample.language_form ||
+      sample.language;
+
+    languageSummary[languageForm] =
+      (languageSummary[languageForm] || 0) + 1;
+
+    categorySummary[sample.category] =
+      (categorySummary[sample.category] || 0) + 1;
+  }
+
+  const totalSeeded = await prisma.ticket.count({
+    where: {
+      ticketNumber: {
+        startsWith: "SAMPLE-",
+      },
+    },
+  });
+
+  console.log("\n===== SAMPLE DATASET SUMMARY =====");
+
+  console.log(
+    `Dataset tickets: ${samples.length}`
+  );
+
+  console.log(
+    `Sample tickets created: ${created}`
+  );
+
+  console.log(
+    `Existing samples skipped: ${skipped}`
+  );
+
+  console.log(
+    `Total dataset tickets in database: ${totalSeeded}`
+  );
+
+  console.log("LLM calls performed: 0");
+
+  console.log("\nLanguage distribution:");
+  console.table(languageSummary);
+
+  console.log("\nCategory distribution:");
+  console.table(categorySummary);
+
+  if (totalSeeded !== samples.length) {
+    throw new Error(
+      "Seeded ticket count does not match the dataset."
+    );
+  }
+
+  console.log(
+    "\nSample dataset seeding completed successfully."
+  );
 }
 
 main()
